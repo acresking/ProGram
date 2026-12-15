@@ -2,7 +2,7 @@
 # Based on Telegram Desktop's own .github/workflows/win.yml and linux.yml.
 #
 # Needs two repository secrets (Settings > Secrets and variables > Actions):
-#   PROGRAM_API_ID    and    PROGRAM_API_HASH
+#   API_ID and API_HASH (PROGRAM_API_ID and PROGRAM_API_HASH also work)
 # Run it from the Actions tab ("Run workflow"). Results are under the run's "Artifacts".
 # A first Windows run builds all libraries from source. If it stops at the 6-hour limit,
 # press "Re-run failed jobs": the libraries already built are kept in the cache.
@@ -33,11 +33,11 @@ jobs:
       - name: Check the API secrets.
         shell: bash
         env:
-          API_ID: ${{ secrets.PROGRAM_API_ID }}
-          API_HASH: ${{ secrets.PROGRAM_API_HASH }}
+          API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
+          API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
         run: |
           if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
-            echo "::error::Add the PROGRAM_API_ID and PROGRAM_API_HASH repository secrets first."
+            echo "::error::Add the API_ID and API_HASH (or PROGRAM_API_ID and PROGRAM_API_HASH) repository secrets first."
             exit 1
           fi
 
@@ -133,8 +133,8 @@ jobs:
 
       - name: ProGram build.
         env:
-          API_ID: ${{ secrets.PROGRAM_API_ID }}
-          API_HASH: ${{ secrets.PROGRAM_API_HASH }}
+          API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
+          API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
         run: |
           cd %TBUILD%\%REPO_NAME%\Telegram
 
@@ -174,11 +174,11 @@ jobs:
     steps:
       - name: Check the API secrets.
         env:
-          API_ID: ${{ secrets.PROGRAM_API_ID }}
-          API_HASH: ${{ secrets.PROGRAM_API_HASH }}
+          API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
+          API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
         run: |
           if [ -z "$API_ID" ] || [ -z "$API_HASH" ]; then
-            echo "::error::Add the PROGRAM_API_ID and PROGRAM_API_HASH repository secrets first."
+            echo "::error::Add the API_ID and API_HASH (or PROGRAM_API_ID and PROGRAM_API_HASH) repository secrets first."
             exit 1
           fi
 
@@ -239,8 +239,8 @@ jobs:
 
       - name: ProGram build.
         env:
-          API_ID: ${{ secrets.PROGRAM_API_ID }}
-          API_HASH: ${{ secrets.PROGRAM_API_HASH }}
+          API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
+          API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
         run: |
           docker run --rm \
           -u $(id -u) \
