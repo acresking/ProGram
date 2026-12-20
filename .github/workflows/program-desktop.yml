@@ -75,10 +75,22 @@ jobs:
           exit 0
 
 
+      # The libraries need more room than C: has (the last run ran out of disk at tde2e),
+      # so they go on the larger of C: and D: (the workspace drive).
       - name: Prepare directories.
+        shell: pwsh
         run: |
-          mkdir %userprofile%\TBuild\Libraries
-          mklink /d %GITHUB_WORKSPACE%\TBuild %userprofile%\TBuild
+          Get-PSDrive -PSProvider FileSystem | ForEach-Object { Write-Host ('{0}: {1:N1} GB free' -f $_.Name, ($_.Free / 1GB)) }
+          $c = (Get-PSDrive C).Free
+          $d = (Get-PSDrive D -ErrorAction SilentlyContinue).Free
+          $root = if ($d -gt $c) { 'D:\TBuild' } else { "$env:USERPROFILE\TBuild" }
+          Write-Host "Libraries go to $root"
+          New-Item -ItemType Directory -Force "$root\Libraries" | Out-Null
+          cmd /c mklink /d "$env:GITHUB_WORKSPACE\TBuild" "$root"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Set build paths.
+        run: |
           echo TBUILD=%GITHUB_WORKSPACE%\TBuild>>%GITHUB_ENV%
           echo LibrariesPath=%GITHUB_WORKSPACE%\TBuild\Libraries\win64>>%GITHUB_ENV%
 
