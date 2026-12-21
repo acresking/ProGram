@@ -162,6 +162,15 @@ jobs:
           path: ${{ env.LibrariesPath }}
           key: program-win64-libs-${{ env.CACHE_KEY }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # The compile of ProGram itself maps the large precompiled header in every cl.exe; with the
+      # runner's small page file that fails (C3859 / C1076) even at two parallel builds.
+      - name: Enlarge the page file.
+        uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 16GB
+          maximum-size: 32GB
+          disk-root: "D:"
+
       - name: ProGram build.
         env:
           API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
@@ -177,7 +186,7 @@ jobs:
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
 
           rem Unbounded parallel compiles ran the 16 GB runner out of memory (C1076 / C3859).
-          cmake --build ..\out --config Release --parallel 2
+          cmake --build ..\out --config Release --parallel 2 -- /p:CL_MPCount=2
 
       - name: Collect the program.
         shell: bash
