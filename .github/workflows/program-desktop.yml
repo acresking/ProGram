@@ -176,7 +176,8 @@ jobs:
           -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON ^
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
 
-          cmake --build ..\out --config Release --parallel
+          rem Unbounded parallel compiles ran the 16 GB runner out of memory (C1076 / C3859).
+          cmake --build ..\out --config Release --parallel 2
 
       - name: Collect the program.
         shell: bash
