@@ -1,0 +1,465 @@
+{
+ "version": 1,
+ "sources": [
+  {
+   "id": "cal-site",
+   "kind": "sitemap",
+   "site": "https://www.cal-online.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "cal"
+   ],
+   "status": "site firewall rejects requests from cloud servers (HTTP 400 'Request Rejected', Dec 2026)"
+  },
+  {
+   "id": "diners-site",
+   "kind": "sitemap",
+   "site": "https://www.diners.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "diners"
+   ],
+   "status": "same firewall as Cal (HTTP 400, Dec 2026)"
+  },
+  {
+   "id": "isracard-site",
+   "kind": "sitemap",
+   "site": "https://www.isracard.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": true,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "isracard"
+   ],
+   "status": "119 items from the sitemap (Dec 2026)"
+  },
+  {
+   "id": "amex-site",
+   "kind": "sitemap",
+   "site": "https://www.americanexpress.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": true,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "amex"
+   ],
+   "status": "reachable, only 1 page matched; needs a better include pattern"
+  },
+  {
+   "id": "max-site",
+   "kind": "sitemap",
+   "site": "https://www.max.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "max"
+   ],
+   "status": "redirects cloud servers to /wrongurl (Dec 2026)"
+  },
+  {
+   "id": "mastercard-site",
+   "kind": "sitemap",
+   "site": "https://www.mastercard.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "mastercard"
+   ]
+  },
+  {
+   "id": "discount-site",
+   "kind": "sitemap",
+   "site": "https://www.discountbank.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "discount"
+   ]
+  },
+  {
+   "id": "mercantile-site",
+   "kind": "sitemap",
+   "site": "https://www.mercantile.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "mercantile"
+   ]
+  },
+  {
+   "id": "poalim_wonder-site",
+   "kind": "sitemap",
+   "site": "https://www.bankhapoalim.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "poalim_wonder",
+    "hapoalim"
+   ]
+  },
+  {
+   "id": "leumi_go-site",
+   "kind": "sitemap",
+   "site": "https://www.leumi.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "leumi_go"
+   ]
+  },
+  {
+   "id": "mizrahi_club-site",
+   "kind": "sitemap",
+   "site": "https://www.mizrahi-tefahot.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "mizrahi_club"
+   ]
+  },
+  {
+   "id": "beyond-site",
+   "kind": "sitemap",
+   "site": "https://www.fibi.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "beyond"
+   ]
+  },
+  {
+   "id": "one_zero-site",
+   "kind": "sitemap",
+   "site": "https://www.onezerobank.com",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "one_zero"
+   ]
+  },
+  {
+   "id": "pepper-site",
+   "kind": "sitemap",
+   "site": "https://www.pepper.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "pepper"
+   ]
+  },
+  {
+   "id": "behazdaa-site",
+   "kind": "sitemap",
+   "site": "https://www.behazdaa.org.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "behazdaa"
+   ]
+  },
+  {
+   "id": "hever_keva-site",
+   "kind": "sitemap",
+   "site": "https://www.hvr.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "hever_keva",
+    "hever_matmid"
+   ],
+   "status": "HTTP 403 to cloud servers (Dec 2026)"
+  },
+  {
+   "id": "ashmoret-site",
+   "kind": "sitemap",
+   "site": "https://www.ashmoret.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "ashmoret"
+   ]
+  },
+  {
+   "id": "hitechzone-site",
+   "kind": "sitemap",
+   "site": "https://www.hitechzone.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "hitechzone"
+   ]
+  },
+  {
+   "id": "shave-site",
+   "kind": "sitemap",
+   "site": "https://www.shave.org.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "shave"
+   ]
+  },
+  {
+   "id": "maccabi_upapp-site",
+   "kind": "sitemap",
+   "site": "https://www.maccabi4u.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "maccabi_upapp"
+   ]
+  },
+  {
+   "id": "clalit_active-site",
+   "kind": "sitemap",
+   "site": "https://www.clalit.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "clalit_active"
+   ]
+  },
+  {
+   "id": "meuhedet-site",
+   "kind": "sitemap",
+   "site": "https://www.meuhedet.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "meuhedet"
+   ]
+  },
+  {
+   "id": "leumit-site",
+   "kind": "sitemap",
+   "site": "https://www.leumit.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "leumit"
+   ]
+  },
+  {
+   "id": "ramilevy-site",
+   "kind": "sitemap",
+   "site": "https://www.rami-levy.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "ramilevy"
+   ]
+  },
+  {
+   "id": "shufersal-site",
+   "kind": "sitemap",
+   "site": "https://www.shufersal.co.il",
+   "max_pages": 120,
+   "enabled": true,
+   "checked": false,
+   "note": "Sitemap of the official site, pages whose address looks like a benefit. Not yet checked against the live site.",
+   "clubs": [
+    "shufersal"
+   ]
+  },
+  {
+   "id": "coupons-general",
+   "kind": "rss",
+   "type": "coupon",
+   "query": "קוד קופון",
+   "days": 14,
+   "enabled": true,
+   "checked": true,
+   "note": "Google News: general coupons and deals for everyone (the 'קופונים' tab)."
+  },
+  {
+   "id": "coupons-club",
+   "kind": "rss",
+   "type": "coupon",
+   "query": "הטבה לחברי מועדון",
+   "days": 14,
+   "enabled": true,
+   "checked": true,
+   "note": "Google News: general coupons and deals for everyone (the 'קופונים' tab)."
+  },
+  {
+   "id": "coupons-card",
+   "kind": "rss",
+   "type": "coupon",
+   "query": "הטבה למחזיקי כרטיס",
+   "days": 14,
+   "enabled": true,
+   "checked": true,
+   "note": "Google News: general coupons and deals for everyone (the 'קופונים' tab)."
+  },
+  {
+   "id": "coupons-1plus1",
+   "kind": "rss",
+   "type": "coupon",
+   "query": "מבצע 1+1",
+   "days": 14,
+   "enabled": true,
+   "checked": true,
+   "note": "Google News: general coupons and deals for everyone (the 'קופונים' tab)."
+  },
+  {
+   "id": "coupons-online",
+   "kind": "rss",
+   "type": "coupon",
+   "query": "קוד הנחה אונליין",
+   "days": 14,
+   "enabled": true,
+   "checked": true,
+   "note": "Google News: general coupons and deals for everyone (the 'קופונים' tab)."
+  },
+  {
+   "id": "shamze",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://shamze.com/cupons.html",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include.",
+   "status": "loads its coupons with JavaScript; needs a 'json' source for its API"
+  },
+  {
+   "id": "icoupons",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://www.icoupons.co.il/",
+   "enabled": true,
+   "checked": true,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include.",
+   "status": "reachable, coupons read from the page (Dec 2026)"
+  },
+  {
+   "id": "coupy",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://www.coupy.co.il/",
+   "enabled": true,
+   "checked": true,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include.",
+   "status": "19 coupons from the page's embedded JSON (Dec 2026)"
+  },
+  {
+   "id": "baligam",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://www.baligam.co.il/",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "coupon4u",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://coupon4u.co.il/",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "supercoupons",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://www.supercoupons.co.il/",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "keeponapp",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://keeponapp.com/kuponim",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "2eat",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://www.2eat.co.il/%D7%A7%D7%95%D7%A4%D7%95%D7%A0%D7%99%D7%9D.aspx",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "cpnclub",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://cpnclub.co.il/",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "couponcode",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://couponcode.co.il/",
+   "enabled": true,
+   "checked": false,
+   "note": "Coupon site the user named. Reads codes from the page; robots.txt is respected. If no blocks are found, change to kind 'listing' with link_include."
+  },
+  {
+   "id": "aliexpress-official",
+   "kind": "coupons",
+   "type": "coupon",
+   "url": "https://sale.aliexpress.com/",
+   "enabled": false,
+   "checked": false,
+   "note": "AliExpress's own promo-code page. Put the exact address of its current Israel promo-code page here and set enabled to true."
+  }
+ ]
+}

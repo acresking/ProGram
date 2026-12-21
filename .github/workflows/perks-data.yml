@@ -1,0 +1,72 @@
+# Data for the Android perks screen (perks/): benefits, coupons and supermarket prices.
+# Published to the perks-data branch, which the app reads from raw.githubusercontent.com.
+# Schedules run only from the default branch.
+name: Perks data
+
+on:
+  schedule:
+    - cron: "17 2 * * *"    # Israel ~04:17: everything, prices included
+    - cron: "17 14 * * *"   # Israel ~16:17: benefits and coupons only
+  workflow_dispatch:
+    inputs:
+      prices:
+        description: "Rebuild supermarket prices too"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perks-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: perks
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python -m unittest discover -s tests -t . -v
+
+      # The published files live on the "perks-data" branch; start from them so a source
+      # that fails today keeps yesterday's items, and prices are not rebuilt twice a day.
+      - name: Previous data
+        run: |
+          git fetch --depth 1 origin perks-data || true
+          if git rev-parse -q --verify FETCH_HEAD >/dev/null; then
+            mkdir -p public && git --work-tree=public checkout FETCH_HEAD -- . && git reset -q
+          fi
+
+      - name: Catalog
+        run: python -m catalog.build
+
+      - name: Benefits and coupons
+        run: python -m pipeline.run
+
+      - name: Supermarket prices (once a day, or when asked)
+        if: (github.event_name == 'workflow_dispatch' && inputs.prices) || github.event.schedule == '17 2 * * *'
+        # 40 branches a chain keeps the data branch near 100MB; the newest file of each is read. Raise with care.
+        env:
+          PRICES_MAX_STORES: "40"
+          PRICES_MINUTES: "90"
+        run: python -m prices.build
+
+      - name: Publish to the perks-data branch
+        run: |
+          cd public
+          git init -q -b perks-data
+          git config user.name "perks-bot"
+          git config user.email "perks-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" perks-data
