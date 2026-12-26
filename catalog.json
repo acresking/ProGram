@@ -1,0 +1,2591 @@
+{
+ "version": 1,
+ "generated": "2026-12-26T18:54:17Z",
+ "groups": [
+  {
+   "id": "cards",
+   "name": "כרטיסי אשראי"
+  },
+  {
+   "id": "banks",
+   "name": "כרטיסי בנקאות"
+  },
+  {
+   "id": "security",
+   "name": "כוחות הביטחון ומדינה"
+  },
+  {
+   "id": "teachers",
+   "name": "מורים"
+  },
+  {
+   "id": "professional",
+   "name": "מקצועי"
+  },
+  {
+   "id": "general",
+   "name": "מועדונים כללי"
+  },
+  {
+   "id": "health",
+   "name": "קופות חולים"
+  },
+  {
+   "id": "public",
+   "name": "מועדונים פתוחים לכלל הציבור"
+  },
+  {
+   "id": "food",
+   "name": "רשתות מזון"
+  },
+  {
+   "id": "students",
+   "name": "סטודנטים"
+  },
+  {
+   "id": "kids",
+   "name": "ילדים"
+  },
+  {
+   "id": "giftcards",
+   "name": "תו קנייה / גיפט קארד"
+  },
+  {
+   "id": "telecom",
+   "name": "תקשורת"
+  },
+  {
+   "id": "travel",
+   "name": "תעופה ונסיעות"
+  }
+ ],
+ "clubs": [
+  {
+   "id": "cal",
+   "name": "Cal / כאל",
+   "group": "cards",
+   "words": [
+    "cal",
+    "כאל",
+    "visa cal",
+    "cal "
+   ],
+   "site": "https://www.cal-online.co.il",
+   "parents": []
+  },
+  {
+   "id": "diners",
+   "name": "Diners / דיינרס",
+   "group": "cards",
+   "words": [
+    "diners",
+    "דיינרס"
+   ],
+   "site": "https://www.diners.co.il",
+   "parents": []
+  },
+  {
+   "id": "isracard",
+   "name": "ישראכרט",
+   "group": "cards",
+   "words": [
+    "ישראכרט",
+    "isracard"
+   ],
+   "site": "https://www.isracard.co.il",
+   "parents": []
+  },
+  {
+   "id": "amex",
+   "name": "אמריקן אקספרס",
+   "group": "cards",
+   "words": [
+    "אמריקן אקספרס",
+    "אמקס",
+    "amex",
+    "american express"
+   ],
+   "site": "https://www.americanexpress.co.il",
+   "parents": []
+  },
+  {
+   "id": "max",
+   "name": "מקס",
+   "group": "cards",
+   "words": [
+    "מקס",
+    "max ",
+    "maxit"
+   ],
+   "site": "https://www.max.co.il",
+   "parents": []
+  },
+  {
+   "id": "mastercard",
+   "name": "מאסטרקארד",
+   "group": "cards",
+   "words": [
+    "מאסטרקארד",
+    "mastercard"
+   ],
+   "site": "https://www.mastercard.co.il",
+   "parents": []
+  },
+  {
+   "id": "discount",
+   "name": "דיסקונט",
+   "group": "banks",
+   "words": [
+    "דיסקונט",
+    "בנק דיסקונט",
+    "discount bank"
+   ],
+   "site": "https://www.discountbank.co.il",
+   "parents": []
+  },
+  {
+   "id": "mercantile",
+   "name": "מרכנתיל",
+   "group": "banks",
+   "words": [
+    "מרכנתיל"
+   ],
+   "site": "https://www.mercantile.co.il",
+   "parents": []
+  },
+  {
+   "id": "poalim_wonder",
+   "name": "פועלים וונדר",
+   "group": "banks",
+   "words": [
+    "פועלים וונדר",
+    "וונדר",
+    "wonder"
+   ],
+   "site": "https://www.bankhapoalim.co.il",
+   "parents": []
+  },
+  {
+   "id": "leumi_go",
+   "name": "לאומי גודו / לאומי בונוס",
+   "group": "banks",
+   "words": [
+    "לאומי גודו",
+    "לאומי בונוס",
+    "לאומי"
+   ],
+   "site": "https://www.leumi.co.il",
+   "parents": []
+  },
+  {
+   "id": "mizrahi_club",
+   "name": "מזרחי טפחות - מועדון כתום",
+   "group": "banks",
+   "words": [
+    "מזרחי טפחות - מועדון כתום",
+    "מזרחי טפחות",
+    "מועדון כתום",
+    "מזרחי"
+   ],
+   "site": "https://www.mizrahi-tefahot.co.il",
+   "parents": []
+  },
+  {
+   "id": "beyond",
+   "name": "ביונד הבינלאומי",
+   "group": "banks",
+   "words": [
+    "ביונד הבינלאומי",
+    "ביונד",
+    "beyond",
+    "הבינלאומי"
+   ],
+   "site": "https://www.fibi.co.il",
+   "parents": []
+  },
+  {
+   "id": "hapoalim",
+   "name": "בנק הפועלים",
+   "group": "banks",
+   "words": [
+    "בנק הפועלים",
+    "hapoalim"
+   ],
+   "site": "https://www.bankhapoalim.co.il",
+   "parents": []
+  },
+  {
+   "id": "one_zero",
+   "name": "וואן זירו",
+   "group": "banks",
+   "words": [
+    "וואן זירו",
+    "one zero"
+   ],
+   "site": "https://www.onezerobank.com",
+   "parents": []
+  },
+  {
+   "id": "pepper",
+   "name": "פפר",
+   "group": "banks",
+   "words": [
+    "פפר",
+    "pepper"
+   ],
+   "site": "https://www.pepper.co.il",
+   "parents": []
+  },
+  {
+   "id": "behazdaa",
+   "name": "בהצדעה",
+   "group": "security",
+   "words": [
+    "בהצדעה"
+   ],
+   "site": "https://www.behazdaa.org.il",
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "police_funds",
+   "name": "קרנות השוטרים / קרנות הסוהרים",
+   "group": "security",
+   "words": [
+    "קרנות השוטרים",
+    "קרנות הסוהרים",
+    "קרן השוטרים"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "police_points",
+   "name": "כרטיס נקודות שוטרים",
+   "group": "security",
+   "words": [
+    "כרטיס נקודות שוטרים",
+    "נקודות שוטרים"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "army_points",
+   "name": "כרטיס נקודות כבאות",
+   "group": "security",
+   "words": [
+    "כרטיס נקודות כבאות",
+    "נקודות כבאות",
+    "כבאות והצלה"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "ipa",
+   "name": "א\"פא",
+   "group": "security",
+   "words": [
+    "א\"פא",
+    "אפ\"א"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "hever_keva",
+   "name": "חבר קבע",
+   "group": "security",
+   "words": [
+    "חבר קבע",
+    "כרטיס חבר",
+    "מועדון חבר"
+   ],
+   "site": "https://www.hvr.co.il",
+   "parents": [
+    "isracard",
+    "amex"
+   ]
+  },
+  {
+   "id": "hever_matmid",
+   "name": "חבר מתמיד / חבר שלי",
+   "group": "security",
+   "words": [
+    "חבר מתמיד",
+    "חבר שלי",
+    "חבר מח\"ש"
+   ],
+   "site": "https://www.hvr.co.il",
+   "parents": [
+    "isracard",
+    "amex"
+   ]
+  },
+  {
+   "id": "idf_workers",
+   "name": "ארגון עובדי צה\"ל",
+   "group": "security",
+   "words": [
+    "ארגון עובדי צה\"ל",
+    "עובדי צה\"ל",
+    "עובדי צהל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "idf_disabled",
+   "name": "ארגון נכי צה\"ל",
+   "group": "security",
+   "words": [
+    "ארגון נכי צה\"ל",
+    "נכי צה\"ל",
+    "נכי צהל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "miluim_kav",
+   "name": "כרטיס נקודות לאיש קבע (הכרטיס האפור)",
+   "group": "security",
+   "words": [
+    "כרטיס נקודות לאיש קבע (הכרטיס האפור)",
+    "הכרטיס האפור",
+    "נקודות לאיש קבע"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "lochem_card",
+   "name": "כרטיס הכוכבים לחייל בודד",
+   "group": "security",
+   "words": [
+    "כרטיס הכוכבים לחייל בודד",
+    "כרטיס הכוכבים",
+    "חייל בודד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "fighter",
+   "name": "מילואים פייטר fighter",
+   "group": "security",
+   "words": [
+    "מילואים פייטר fighter",
+    "פייטר",
+    "fighter",
+    "מילואים"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tochnit_amit",
+   "name": "תוכנית עמית",
+   "group": "security",
+   "words": [
+    "תוכנית עמית"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "shikum",
+   "name": "Shikum.me - שיקומי",
+   "group": "security",
+   "words": [
+    "shikum.me - שיקומי",
+    "שיקומי",
+    "shikum"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "nachon",
+   "name": "נכון",
+   "group": "security",
+   "words": [
+    "נכון",
+    "מועדון נכון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "p100",
+   "name": "P100",
+   "group": "security",
+   "words": [
+    "p100"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "yoter",
+   "name": "יותר",
+   "group": "security",
+   "words": [
+    "יותר",
+    "מועדון יותר"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "mod_workers",
+   "name": "עובדי משרד הביטחון",
+   "group": "security",
+   "words": [
+    "עובדי משרד הביטחון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "ichud_hatzala",
+   "name": "איחוד הצלה",
+   "group": "security",
+   "words": [
+    "איחוד הצלה"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "iai",
+   "name": "תעשייה אווירית",
+   "group": "security",
+   "words": [
+    "תעשייה אווירית",
+    "icard"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "idf_club",
+   "name": "חוגר צה\"ל",
+   "group": "security",
+   "words": [
+    "חוגר צה\"ל",
+    "חוגר"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "ashmoret",
+   "name": "אשמורת - הסתדרות המורים",
+   "group": "teachers",
+   "words": [
+    "אשמורת - הסתדרות המורים",
+    "אשמורת",
+    "הסתדרות המורים"
+   ],
+   "site": "https://www.ashmoret.co.il",
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "tmura",
+   "name": "תמורה - ארגון המורים",
+   "group": "teachers",
+   "words": [
+    "תמורה - ארגון המורים",
+    "תמורה",
+    "ארגון המורים"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "hitechzone",
+   "name": "הייטקזון",
+   "group": "professional",
+   "words": [
+    "הייטקזון",
+    "הייטק זון",
+    "hitechzone"
+   ],
+   "site": "https://www.hitechzone.co.il",
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "matzaz",
+   "name": "מצ\"ז",
+   "group": "professional",
+   "words": [
+    "מצ\"ז",
+    "מצז"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "yachad_bishvilcha",
+   "name": "ביחד בשבילך",
+   "group": "professional",
+   "words": [
+    "ביחד בשבילך"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "silver_card",
+   "name": "סילבר קארד וועד דרום",
+   "group": "professional",
+   "words": [
+    "סילבר קארד וועד דרום",
+    "סילבר קארד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "gold_tzafon",
+   "name": "גולד צפון",
+   "group": "professional",
+   "words": [
+    "גולד צפון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "yachad_ima",
+   "name": "יחד ההסתדרות הרפואית לישראל",
+   "group": "professional",
+   "words": [
+    "יחד ההסתדרות הרפואית לישראל",
+    "ההסתדרות הרפואית",
+    "הר\"י"
+   ],
+   "site": null,
+   "parents": [
+    "isracard",
+    "amex"
+   ]
+  },
+  {
+   "id": "shave",
+   "name": "שווה",
+   "group": "professional",
+   "words": [
+    "שווה",
+    "מועדון שווה"
+   ],
+   "site": "https://www.shave.org.il",
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "shelach",
+   "name": "שלך",
+   "group": "professional",
+   "words": [
+    "שלך",
+    "מועדון שלך"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "shelach_gimlaim",
+   "name": "שלך לגמלאי",
+   "group": "professional",
+   "words": [
+    "שלך לגמלאי",
+    "גמלאי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tov_plus",
+   "name": "טוב פלוס",
+   "group": "professional",
+   "words": [
+    "טוב פלוס"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "hot_club",
+   "name": "הוט מועדון צרכנות",
+   "group": "professional",
+   "words": [
+    "הוט מועדון צרכנות",
+    "מועדון הוט",
+    "hot מועדון"
+   ],
+   "site": null,
+   "parents": [
+    "isracard",
+    "amex"
+   ]
+  },
+  {
+   "id": "corporate",
+   "name": "קורפוריי \\ CORPORATE",
+   "group": "professional",
+   "words": [
+    "קורפוריי",
+    "corporate"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "extra_members",
+   "name": "אקסטרה ממברס לשכת עורכי הדין ExtraMembers",
+   "group": "professional",
+   "words": [
+    "אקסטרה ממברס לשכת עורכי הדין extramembers",
+    "אקסטרה ממברס",
+    "extra members",
+    "לשכת עורכי הדין"
+   ],
+   "site": null,
+   "parents": [
+    "isracard",
+    "amex"
+   ]
+  },
+  {
+   "id": "hi_benefit",
+   "name": "היי בנפיט לשכת רואי חשבון Hi-Benefit",
+   "group": "professional",
+   "words": [
+    "היי בנפיט לשכת רואי חשבון hi-benefit",
+    "hi-benefit",
+    "היי בנפיט",
+    "רואי חשבון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "insurance_agents",
+   "name": "לשכת סוכני הביטוח",
+   "group": "professional",
+   "words": [
+    "לשכת סוכני הביטוח",
+    "סוכני הביטוח"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "poalim_workers",
+   "name": "ארגון עובדי בנק הפועלים",
+   "group": "professional",
+   "words": [
+    "ארגון עובדי בנק הפועלים",
+    "עובדי בנק הפועלים"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "bezeq_bkef",
+   "name": "B-Kef בזק",
+   "group": "professional",
+   "words": [
+    "b-kef בזק",
+    "b-kef",
+    "בי כיף"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "pelefun",
+   "name": "PeleFun פלאפון",
+   "group": "professional",
+   "words": [
+    "pelefun פלאפון",
+    "pelefun",
+    "פלאפאן"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "salkom_workers",
+   "name": "ארגון עובדי סלקום",
+   "group": "professional",
+   "words": [
+    "ארגון עובדי סלקום",
+    "עובדי סלקום"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "clalit_workers",
+   "name": "כללית פנאי לעובדי כללית",
+   "group": "professional",
+   "words": [
+    "כללית פנאי לעובדי כללית",
+    "כללית פנאי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "maccabi_workers",
+   "name": "עובדי מכבי שירותי בריאות",
+   "group": "professional",
+   "words": [
+    "עובדי מכבי שירותי בריאות",
+    "עובדי מכבי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "osem_fun",
+   "name": "אסותא פאן",
+   "group": "professional",
+   "words": [
+    "אסותא פאן",
+    "אסותא"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "shahar",
+   "name": "שחר - מהנדסים, אדריכלים ואקדמאים",
+   "group": "professional",
+   "words": [
+    "שחר - מהנדסים, אדריכלים ואקדמאים",
+    "מהנדסים",
+    "אדריכלים"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "egged_driver",
+   "name": "אגד דרייבר",
+   "group": "professional",
+   "words": [
+    "אגד דרייבר",
+    "אגד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "shufersal_workers",
+   "name": "עובדי שופרסל",
+   "group": "professional",
+   "words": [
+    "עובדי שופרסל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tlv_workers",
+   "name": "עובדי עיריית תל אביב",
+   "group": "professional",
+   "words": [
+    "עובדי עיריית תל אביב",
+    "עיריית תל אביב"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "lahav",
+   "name": "להב לשכת העצמאים בישראל",
+   "group": "professional",
+   "words": [
+    "להב לשכת העצמאים בישראל",
+    "לשכת העצמאים",
+    "להב"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "intel_plus",
+   "name": "אינטל פלוס",
+   "group": "professional",
+   "words": [
+    "אינטל פלוס",
+    "אינטל"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "engineers",
+   "name": "ארגון המהנדסים והאדריכלים העצמאים",
+   "group": "professional",
+   "words": [
+    "ארגון המהנדסים והאדריכלים העצמאים",
+    "ארגון המהנדסים"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "amdocs",
+   "name": "אמדוקס",
+   "group": "professional",
+   "words": [
+    "אמדוקס",
+    "amdocs"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "coca_cola",
+   "name": "קוקה קולה",
+   "group": "professional",
+   "words": [
+    "קוקה קולה",
+    "עובדי קוקה קולה"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "koach_laovdim",
+   "name": "כח לעובדים",
+   "group": "professional",
+   "words": [
+    "כח לעובדים",
+    "כוח לעובדים"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "karnot",
+   "name": "קרנות",
+   "group": "professional",
+   "words": [
+    "קרנות",
+    "מועדון קרנות"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "reut",
+   "name": "רעות תקני לי",
+   "group": "professional",
+   "words": [
+    "רעות תקני לי"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "flyall",
+   "name": "flyAll",
+   "group": "general",
+   "words": [
+    "flyall",
+    "פליי אול"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "cashcal_pro",
+   "name": "CashCal Pro",
+   "group": "general",
+   "words": [
+    "cashcal pro",
+    "cashcal",
+    "קאש כאל"
+   ],
+   "site": null,
+   "parents": [
+    "cal",
+    "diners"
+   ]
+  },
+  {
+   "id": "isracard_cashback",
+   "name": "ישראכרט CashBack+",
+   "group": "general",
+   "words": [
+    "ישראכרט cashback+",
+    "cashback",
+    "קאשבק"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "pais_plus",
+   "name": "פיס פלוס (מפעל הפיס)",
+   "group": "general",
+   "words": [
+    "פיס פלוס (מפעל הפיס)",
+    "פיס פלוס",
+    "מפעל הפיס"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "bituach_yashir",
+   "name": "ביטוח ישיר",
+   "group": "general",
+   "words": [
+    "ביטוח ישיר"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "super_power",
+   "name": "סופר פאוור",
+   "group": "general",
+   "words": [
+    "סופר פאוור",
+    "super power"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "zman_hara",
+   "name": "זמן הרא\"ל",
+   "group": "general",
+   "words": [
+    "זמן הרא\"ל",
+    "זמן הראל",
+    "הראל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "digital",
+   "name": "דיגיתל",
+   "group": "general",
+   "words": [
+    "דיגיתל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "yerushalmi",
+   "name": "ירושלמי",
+   "group": "general",
+   "words": [
+    "ירושלמי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "mashkard",
+   "name": "משקארד",
+   "group": "general",
+   "words": [
+    "משקארד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "fly_card",
+   "name": "FLY CARD פליי קארד",
+   "group": "general",
+   "words": [
+    "fly card פליי קארד",
+    "fly card",
+    "פליי קארד",
+    "פלייקארד"
+   ],
+   "site": null,
+   "parents": [
+    "amex",
+    "diners"
+   ]
+  },
+  {
+   "id": "chatul",
+   "name": "חתול פיננסי",
+   "group": "general",
+   "words": [
+    "חתול פיננסי"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "lifestyle",
+   "name": "לייף סטייל",
+   "group": "general",
+   "words": [
+    "לייף סטייל",
+    "lifestyle",
+    "life style"
+   ],
+   "site": null,
+   "parents": [
+    "isracard",
+    "amex"
+   ]
+  },
+  {
+   "id": "isracard_top",
+   "name": "Isracard Top / ישראכרט טופ",
+   "group": "general",
+   "words": [
+    "isracard top",
+    "ישראכרט טופ"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "isracard_top_mehadrin",
+   "name": "Isracard Top / ישראכרט טופ מהדרין",
+   "group": "general",
+   "words": [
+    "isracard top",
+    "ישראכרט טופ מהדרין",
+    "טופ מהדרין"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "extra_home",
+   "name": "Extra Home דיינרס",
+   "group": "general",
+   "words": [
+    "extra home דיינרס",
+    "extra home",
+    "אקסטרה הום"
+   ],
+   "site": null,
+   "parents": [
+    "diners"
+   ]
+  },
+  {
+   "id": "extra_family",
+   "name": "Extra Family דיינרס",
+   "group": "general",
+   "words": [
+    "extra family דיינרס",
+    "extra family",
+    "אקסטרה פמילי"
+   ],
+   "site": null,
+   "parents": [
+    "diners"
+   ]
+  },
+  {
+   "id": "living",
+   "name": "Living",
+   "group": "general",
+   "words": [
+    "living",
+    "ליווינג"
+   ],
+   "site": null,
+   "parents": [
+    "amex"
+   ]
+  },
+  {
+   "id": "clal_sheli",
+   "name": "כללית שלנו",
+   "group": "general",
+   "words": [
+    "כללית שלנו"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "powercard",
+   "name": "PowerCard",
+   "group": "general",
+   "words": [
+    "powercard",
+    "פאוור קארד"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "dreamcard",
+   "name": "DREAMCARD VIP / דרים קארד אשראי",
+   "group": "general",
+   "words": [
+    "dreamcard vip",
+    "דרים קארד אשראי",
+    "dreamcard",
+    "דרים קארד"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "vegan",
+   "name": "vegan-friendly / וינן אקטיב",
+   "group": "general",
+   "words": [
+    "vegan-friendly",
+    "וינן אקטיב",
+    "vegan",
+    "טבעוני"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "max_executive",
+   "name": "מקס אקזקיוטיב",
+   "group": "general",
+   "words": [
+    "מקס אקזקיוטיב",
+    "max executive",
+    "אקזקיוטיב"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "adif",
+   "name": "עדיף",
+   "group": "general",
+   "words": [
+    "עדיף",
+    "מועדון עדיף"
+   ],
+   "site": null,
+   "parents": [
+    "amex"
+   ]
+  },
+  {
+   "id": "oti",
+   "name": "אותי - עמותה ישראלית לאוטיזם",
+   "group": "general",
+   "words": [
+    "אותי - עמותה ישראלית לאוטיזם",
+    "אותי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "ineedit",
+   "name": "i need it",
+   "group": "general",
+   "words": [
+    "i need it"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "amex_business",
+   "name": "אמריקן אקספרס עסקים",
+   "group": "general",
+   "words": [
+    "אמריקן אקספרס עסקים",
+    "אמקס עסקים",
+    "amex business"
+   ],
+   "site": null,
+   "parents": [
+    "amex"
+   ]
+  },
+  {
+   "id": "w_club",
+   "name": "מועדון W",
+   "group": "general",
+   "words": [
+    "מועדון w"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "riseup",
+   "name": "רייזאפ / riseup",
+   "group": "general",
+   "words": [
+    "רייזאפ",
+    "riseup"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "volunteers",
+   "name": "מועדון המתנדבים",
+   "group": "general",
+   "words": [
+    "מועדון המתנדבים"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "buffpay",
+   "name": "מועדון buffpay לגיימרים",
+   "group": "general",
+   "words": [
+    "מועדון buffpay לגיימרים",
+    "buffpay",
+    "גיימרים"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "clal_pay",
+   "name": "Clal Pay",
+   "group": "general",
+   "words": [
+    "clal pay",
+    "כלל פיי"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "club_1824",
+   "name": "1824",
+   "group": "general",
+   "words": [
+    "1824"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "yediot",
+   "name": "ידיעות אחרונות",
+   "group": "general",
+   "words": [
+    "ידיעות אחרונות"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "hamashbir_365",
+   "name": "המשביר 365",
+   "group": "general",
+   "words": [
+    "המשביר 365",
+    "המשביר"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "uniq",
+   "name": "UNIQ",
+   "group": "general",
+   "words": [
+    "uniq",
+    "יוניק"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "tau_card",
+   "name": "TAU",
+   "group": "general",
+   "words": [
+    "tau",
+    "tau "
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "wincard_plus",
+   "name": "WinCard+ מחסני השוק",
+   "group": "general",
+   "words": [
+    "wincard+ מחסני השוק",
+    "wincard",
+    "מחסני השוק"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "maccabi_upapp",
+   "name": "מכבי UpApp",
+   "group": "health",
+   "words": [
+    "מכבי upapp",
+    "upapp",
+    "מכבי"
+   ],
+   "site": "https://www.maccabi4u.co.il",
+   "parents": []
+  },
+  {
+   "id": "clalit_active",
+   "name": "כללית +Active",
+   "group": "health",
+   "words": [
+    "כללית +active",
+    "כללית",
+    "active"
+   ],
+   "site": "https://www.clalit.co.il",
+   "parents": []
+  },
+  {
+   "id": "ovdim_bari",
+   "name": "עובדים בריא",
+   "group": "health",
+   "words": [
+    "עובדים בריא"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "meuhedet",
+   "name": "מאוחדת",
+   "group": "health",
+   "words": [
+    "מאוחדת"
+   ],
+   "site": "https://www.meuhedet.co.il",
+   "parents": []
+  },
+  {
+   "id": "leumit",
+   "name": "לאומית",
+   "group": "health",
+   "words": [
+    "לאומית"
+   ],
+   "site": "https://www.leumit.co.il",
+   "parents": []
+  },
+  {
+   "id": "samsung_members",
+   "name": "Samsung Members",
+   "group": "public",
+   "words": [
+    "samsung members",
+    "סמסונג"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "friends",
+   "name": "FRIENDS",
+   "group": "public",
+   "words": [
+    "friends"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "mega_lan",
+   "name": "מגה לאן כללי",
+   "group": "public",
+   "words": [
+    "מגה לאן כללי",
+    "מגה לאן"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "kuponofesh",
+   "name": "קופונופש",
+   "group": "public",
+   "words": [
+    "קופונופש"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "azrieli_mall",
+   "name": "קניון עזריאלי",
+   "group": "public",
+   "words": [
+    "קניון עזריאלי",
+    "עזריאלי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "myofer",
+   "name": "Myofer/קניון עופר",
+   "group": "public",
+   "words": [
+    "myofer",
+    "קניון עופר",
+    "עופר"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "karmel",
+   "name": "קרמל",
+   "group": "public",
+   "words": [
+    "קרמל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "cashdo",
+   "name": "Cashdo",
+   "group": "public",
+   "words": [
+    "cashdo",
+    "קאשדו"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "mami",
+   "name": "Mami - מאמי",
+   "group": "public",
+   "words": [
+    "mami - מאמי",
+    "mami",
+    "מאמי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "beer_hamishalot",
+   "name": "באר המשאלות",
+   "group": "public",
+   "words": [
+    "באר המשאלות"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "paybox",
+   "name": "Paybox פייבוקס",
+   "group": "public",
+   "words": [
+    "paybox פייבוקס",
+    "paybox",
+    "פייבוקס"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "kashcash",
+   "name": "KashCash קשקאש",
+   "group": "public",
+   "words": [
+    "kashcash קשקאש",
+    "kashcash",
+    "קשקאש"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "bit",
+   "name": "ביט",
+   "group": "public",
+   "words": [
+    "ביט",
+    "ביט "
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "ramilevy",
+   "name": "רמי לוי המועדון",
+   "group": "food",
+   "words": [
+    "רמי לוי המועדון",
+    "רמי לוי"
+   ],
+   "site": "https://www.rami-levy.co.il",
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "shufersal",
+   "name": "שופרסל",
+   "group": "food",
+   "words": [
+    "שופרסל",
+    "shufersal"
+   ],
+   "site": "https://www.shufersal.co.il",
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "victory",
+   "name": "ויקטורי",
+   "group": "food",
+   "words": [
+    "ויקטורי"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "carrefour",
+   "name": "bitcard קרפור",
+   "group": "food",
+   "words": [
+    "bitcard קרפור",
+    "קרפור",
+    "carrefour",
+    "bitcard"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "yesh",
+   "name": "יש",
+   "group": "food",
+   "words": [
+    "רשת יש",
+    "יש חסד"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "strauss_plus",
+   "name": "שטראוס+",
+   "group": "food",
+   "words": [
+    "שטראוס+",
+    "שטראוס"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tenbis",
+   "name": "תן ביס",
+   "group": "food",
+   "words": [
+    "תן ביס",
+    "10bis"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "cibus",
+   "name": "סיבוס פלוקסי",
+   "group": "food",
+   "words": [
+    "סיבוס פלוקסי",
+    "סיבוס",
+    "cibus",
+    "פלוקסי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "yochananof",
+   "name": "יוחננוף",
+   "group": "food",
+   "words": [
+    "יוחננוף"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "osher_ad",
+   "name": "אושר עד",
+   "group": "food",
+   "words": [
+    "אושר עד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tiv_taam",
+   "name": "טיב טעם",
+   "group": "food",
+   "words": [
+    "טיב טעם"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "wolt",
+   "name": "Wolt",
+   "group": "food",
+   "words": [
+    "wolt",
+    "וולט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "istudent",
+   "name": "איי סטודנט iStudent",
+   "group": "students",
+   "words": [
+    "איי סטודנט istudent",
+    "istudent",
+    "איי סטודנט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "uniq_students",
+   "name": "uniq",
+   "group": "students",
+   "words": [
+    "uniq",
+    "uniq "
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tau_university",
+   "name": "אוניברסיטת תל אביב TAU",
+   "group": "students",
+   "words": [
+    "אוניברסיטת תל אביב tau",
+    "אוניברסיטת תל אביב"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "student_group",
+   "name": "סטודנט גרופ",
+   "group": "students",
+   "words": [
+    "סטודנט גרופ",
+    "student group"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "campus_card",
+   "name": "קמפוסכרט",
+   "group": "students",
+   "words": [
+    "קמפוסכרט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tzair",
+   "name": "צעיר",
+   "group": "kids",
+   "words": [
+    "צעיר",
+    "כרטיס צעיר"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "my_max",
+   "name": "My Max מיי מקס",
+   "group": "kids",
+   "words": [
+    "my max מיי מקס",
+    "my max",
+    "מיי מקס"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "my_cal",
+   "name": "My Cal",
+   "group": "kids",
+   "words": [
+    "my cal",
+    "מיי כאל"
+   ],
+   "site": null,
+   "parents": [
+    "cal"
+   ]
+  },
+  {
+   "id": "discount_key",
+   "name": "מפתח דיסקונט 14-18",
+   "group": "kids",
+   "words": [
+    "מפתח דיסקונט 14-18",
+    "מפתח דיסקונט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "ofer_gift",
+   "name": "Ofer Gift/עופר",
+   "group": "giftcards",
+   "words": [
+    "ofer gift",
+    "עופר"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "max_giftcard",
+   "name": "מקס Gift Card",
+   "group": "giftcards",
+   "words": [
+    "מקס gift card",
+    "max gift card",
+    "גיפט קארד מקס"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "max_giftcard_exec",
+   "name": "מקס Gift Card Executive",
+   "group": "giftcards",
+   "words": [
+    "מקס gift card executive",
+    "gift card executive"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "max_super_gift",
+   "name": "מקס Super Gift Card",
+   "group": "giftcards",
+   "words": [
+    "מקס super gift card",
+    "super gift card"
+   ],
+   "site": null,
+   "parents": [
+    "max"
+   ]
+  },
+  {
+   "id": "dreamcard_gift",
+   "name": "DREAMCARD gift card / דרים קארד גיפט",
+   "group": "giftcards",
+   "words": [
+    "dreamcard gift card",
+    "דרים קארד גיפט",
+    "dreamcard gift"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "love_gift",
+   "name": "LOVE gift card",
+   "group": "giftcards",
+   "words": [
+    "love gift card"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tav_hazahav",
+   "name": "תו הזהב",
+   "group": "giftcards",
+   "words": [
+    "תו הזהב"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tav_hamale",
+   "name": "התו המלא - רמי לוי",
+   "group": "giftcards",
+   "words": [
+    "התו המלא - רמי לוי",
+    "התו המלא"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tav_plus",
+   "name": "תו פלוס",
+   "group": "giftcards",
+   "words": [
+    "תו פלוס"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "swish_plus",
+   "name": "נופשונית\\Swish plus",
+   "group": "giftcards",
+   "words": [
+    "נופשונית",
+    "swish plus",
+    "swish"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "swish_baby",
+   "name": "נופשונית\\Swish baby",
+   "group": "giftcards",
+   "words": [
+    "נופשונית",
+    "swish baby"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "swish_premium",
+   "name": "נופשונית\\Swish Premium",
+   "group": "giftcards",
+   "words": [
+    "נופשונית",
+    "swish premium"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "swish_unique",
+   "name": "נופשונית\\Swish Unique",
+   "group": "giftcards",
+   "words": [
+    "נופשונית",
+    "swish unique"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "swish_perfect",
+   "name": "נופשונית\\Swish Perfect",
+   "group": "giftcards",
+   "words": [
+    "נופשונית",
+    "swish perfect"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "victory_100",
+   "name": "ויקטורי 100%",
+   "group": "giftcards",
+   "words": [
+    "ויקטורי 100%",
+    "ויקטורי 100"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "global_card",
+   "name": "גלובל קארד - רעיונית",
+   "group": "giftcards",
+   "words": [
+    "גלובל קארד - רעיונית",
+    "גלובל קארד",
+    "רעיונית"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "azrieli_gift",
+   "name": "עזריאלי גיפטקארד",
+   "group": "giftcards",
+   "words": [
+    "עזריאלי גיפטקארד",
+    "עזריאלי גיפט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "isracard_gift",
+   "name": "GiftCard Isracard (ישראכרט)",
+   "group": "giftcards",
+   "words": [
+    "giftcard isracard (ישראכרט)",
+    "giftcard isracard"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "isracard_gift_shopping",
+   "name": "GiftCard Shopping (ישראכרט)",
+   "group": "giftcards",
+   "words": [
+    "giftcard shopping (ישראכרט)",
+    "giftcard shopping"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "isracard_giftcard",
+   "name": "GiftCard (ישראכרט)",
+   "group": "giftcards",
+   "words": [
+    "giftcard (ישראכרט)",
+    "giftcard"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "isracard_gift_digital",
+   "name": "GiftCard Digitali (ישראכרט)",
+   "group": "giftcards",
+   "words": [
+    "giftcard digitali (ישראכרט)",
+    "giftcard digitali"
+   ],
+   "site": null,
+   "parents": [
+    "isracard"
+   ]
+  },
+  {
+   "id": "gift_zone",
+   "name": "Gift Zone - גיפט זון",
+   "group": "giftcards",
+   "words": [
+    "gift zone - גיפט זון",
+    "gift zone",
+    "גיפט זון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "chef_zone",
+   "name": "Chef Zone - שף זון",
+   "group": "giftcards",
+   "words": [
+    "chef zone - שף זון",
+    "chef zone",
+    "שף זון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "spa_zone",
+   "name": "Spa Zone - ספא זון",
+   "group": "giftcards",
+   "words": [
+    "spa zone - ספא זון",
+    "spa zone",
+    "ספא זון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "allin_zone",
+   "name": "All-In Zone - אול אין זון",
+   "group": "giftcards",
+   "words": [
+    "all-in zone - אול אין זון",
+    "all-in zone",
+    "אול אין"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "baby_zone",
+   "name": "Baby Zone - בייבי זון",
+   "group": "giftcards",
+   "words": [
+    "baby zone - בייבי זון",
+    "baby zone",
+    "בייבי זון"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "vacation_zone",
+   "name": "Vacation Zone - וקיישן זון",
+   "group": "giftcards",
+   "words": [
+    "vacation zone - וקיישן זון",
+    "vacation zone"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "kosher_zone",
+   "name": "Kosher Zone - כשר זון",
+   "group": "giftcards",
+   "words": [
+    "kosher zone - כשר זון",
+    "kosher zone"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "xtra_shopping",
+   "name": "XTRA SHOPPING גיפטקארד",
+   "group": "giftcards",
+   "words": [
+    "xtra shopping גיפטקארד",
+    "xtra shopping"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "xtra_fashion",
+   "name": "XTRA FASHION גיפטקארד",
+   "group": "giftcards",
+   "words": [
+    "xtra fashion גיפטקארד",
+    "xtra fashion"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "xtra_market",
+   "name": "XTRA MARKET גיפטקארד",
+   "group": "giftcards",
+   "words": [
+    "xtra market גיפטקארד",
+    "xtra market"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "wincard_gift",
+   "name": "מחסני השוק Wincard גיפטקארד",
+   "group": "giftcards",
+   "words": [
+    "מחסני השוק wincard גיפטקארד",
+    "wincard גיפט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "gifta",
+   "name": "גיפטא gifta",
+   "group": "giftcards",
+   "words": [
+    "גיפטא gifta",
+    "gifta",
+    "גיפטא"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "gold_card",
+   "name": "גולד קארד",
+   "group": "giftcards",
+   "words": [
+    "גולד קארד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "just4u",
+   "name": "New Card Just4u",
+   "group": "giftcards",
+   "words": [
+    "new card just4u",
+    "just4u"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "happygift",
+   "name": "HappyGift+",
+   "group": "giftcards",
+   "words": [
+    "happygift+",
+    "happygift",
+    "הפי גיפט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "buyme",
+   "name": "BUYME",
+   "group": "giftcards",
+   "words": [
+    "buyme",
+    "ביימי"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "tav_hazahav_shufersal",
+   "name": "שופרסל גיפטקארד",
+   "group": "giftcards",
+   "words": [
+    "שופרסל גיפטקארד",
+    "תו שופרסל"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "bezeq",
+   "name": "בזק",
+   "group": "telecom",
+   "words": [
+    "בזק"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "hot",
+   "name": "HOT",
+   "group": "telecom",
+   "words": [
+    "hot",
+    "hot ",
+    "הוט"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "yes",
+   "name": "yes",
+   "group": "telecom",
+   "words": [
+    "yes",
+    "yes "
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "partner",
+   "name": "פרטנר",
+   "group": "telecom",
+   "words": [
+    "פרטנר",
+    "partner"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "cellcom",
+   "name": "סלקום",
+   "group": "telecom",
+   "words": [
+    "סלקום",
+    "cellcom"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "pelephone",
+   "name": "פלאפון",
+   "group": "telecom",
+   "words": [
+    "פלאפון",
+    "pelephone"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "elal_matmid",
+   "name": "אל על מתמיד",
+   "group": "travel",
+   "words": [
+    "אל על מתמיד",
+    "אל על",
+    "el al",
+    "מתמיד"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "israir",
+   "name": "ישראייר",
+   "group": "travel",
+   "words": [
+    "ישראייר",
+    "israir"
+   ],
+   "site": null,
+   "parents": []
+  },
+  {
+   "id": "arkia",
+   "name": "ארקיע",
+   "group": "travel",
+   "words": [
+    "ארקיע",
+    "arkia"
+   ],
+   "site": null,
+   "parents": []
+  }
+ ],
+ "categories": [
+  {
+   "id": "food",
+   "section": "בילויים",
+   "name": "מסעדות ובתי קפה",
+   "words": [
+    "מסעד",
+    "קפה",
+    "פיצה",
+    "המבורג",
+    "סושי",
+    "משלוח אוכל",
+    "וולט",
+    "wolt",
+    "תן ביס",
+    "מאפייה",
+    "מאפה",
+    "אוכל"
+   ]
+  },
+  {
+   "id": "attractions",
+   "section": "בילויים",
+   "name": "אטרקציות",
+   "words": [
+    "אטרקצ",
+    "פארק",
+    "לונה",
+    "באולינג",
+    "חדר בריחה",
+    "מוזיאון"
+   ]
+  },
+  {
+   "id": "shows",
+   "section": "בילויים",
+   "name": "מופעים וקולנוע",
+   "words": [
+    "קולנוע",
+    "סרט",
+    "הופעה",
+    "מופע",
+    "הצגה",
+    "כרטיסים ל",
+    "סינמה",
+    "יס פלאנט",
+    "רב חן"
+   ]
+  },
+  {
+   "id": "supermarket",
+   "section": "נופש ופנאי",
+   "name": "סופר ופארם",
+   "words": [
+    "סופר",
+    "פארם",
+    "שופרסל",
+    "רמי לוי",
+    "יוחננוף",
+    "ויקטורי",
+    "אושר עד"
+   ]
+  },
+  {
+   "id": "spa",
+   "section": "נופש ופנאי",
+   "name": "ספא וספורט",
+   "words": [
+    "ספא",
+    "עיסוי",
+    "חדר כושר",
+    "ספורט",
+    "ג'ים",
+    "יוגה"
+   ]
+  },
+  {
+   "id": "vacation",
+   "section": "נופש ופנאי",
+   "name": "נופש וטיולים",
+   "words": [
+    "נופש",
+    "מלון",
+    "צימר",
+    "טיסה",
+    "טיסות",
+    "חופשה",
+    "טיול",
+    "אילת",
+    "חו\"ל",
+    "חו״ל"
+   ]
+  },
+  {
+   "id": "fashion",
+   "section": "קניות",
+   "name": "אופנה",
+   "words": [
+    "אופנה",
+    "בגד",
+    "נעל",
+    "קסטרו",
+    "פוקס",
+    "זארה",
+    "h&m",
+    "נייקי",
+    "אדידס"
+   ]
+  },
+  {
+   "id": "electronics",
+   "section": "קניות",
+   "name": "חשמל ומחשבים",
+   "words": [
+    "טלפון",
+    "מחשב",
+    "אוזני",
+    "מסך",
+    "טלוויזיה",
+    "סמסונג",
+    "אפל",
+    "iphone",
+    "שיאומי",
+    "מטען"
+   ]
+  },
+  {
+   "id": "home",
+   "section": "קניות",
+   "name": "לבית ולמטבח",
+   "words": [
+    "ריהוט",
+    "איקאה",
+    "ikea",
+    "מטבח",
+    "מצעים",
+    "הום סנטר",
+    "ace"
+   ]
+  },
+  {
+   "id": "kids",
+   "section": "קניות",
+   "name": "ילדים ומשפחה",
+   "words": [
+    "ילדים",
+    "צעצוע",
+    "תינוק",
+    "משפחה"
+   ]
+  },
+  {
+   "id": "finance",
+   "section": "פיננסים",
+   "name": "פיננסים וביטוח",
+   "words": [
+    "ביטוח",
+    "הלוואה",
+    "פיננס",
+    "חיסכון",
+    "משכנתא",
+    "קאשבק",
+    "עמלה",
+    "עמלת"
+   ]
+  },
+  {
+   "id": "services",
+   "section": "שירותים",
+   "name": "שירותים",
+   "words": [
+    "מנוי",
+    "תקשורת",
+    "סלולר",
+    "חבילת גלישה",
+    "esim",
+    "ספק אינטרנט"
+   ]
+  },
+  {
+   "id": "cars",
+   "section": "פיננסים",
+   "name": "רכב",
+   "words": [
+    "רכב",
+    "דלק",
+    "טסט",
+    "צמיגים",
+    "חניה"
+   ]
+  },
+  {
+   "id": "health",
+   "section": "שירותים",
+   "name": "בריאות ויופי",
+   "words": [
+    "בריאות",
+    "קוסמטיקה",
+    "טיפוח",
+    "אופטיקה",
+    "משקפ"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "generated": "2026-12-26T09:41:55Z",
+ "chains": [
+  {
+   "id": "shufersal",
+   "name": "שופרסל",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "ramilevy",
+   "name": "רמי לוי",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "yochananof",
+   "name": "יוחננוף",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "osherad",
+   "name": "אושר עד",
+   "branches_read": 24,
+   "error": null
+  },
+  {
+   "id": "tivtaam",
+   "name": "טיב טעם",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "dorallon",
+   "name": "דור אלון",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "keshet",
+   "name": "קשת טעמים",
+   "branches_read": 26,
+   "error": null
+  },
+  {
+   "id": "salachdabach",
+   "name": "סאלח דבאח",
+   "branches_read": 6,
+   "error": null
+  },
+  {
+   "id": "freshmarket",
+   "name": "פרשמרקט / סופר דוש",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "stopmarket",
+   "name": "סטופ מרקט",
+   "branches_read": 0,
+   "error": "error_perm: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times"
+  },
+  {
+   "id": "politzer",
+   "name": "פוליצר",
+   "branches_read": 8,
+   "error": null
+  },
+  {
+   "id": "yuda",
+   "name": "סופר יודה",
+   "branches_read": 0,
+   "error": "error_perm: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times"
+  },
+  {
+   "id": "cofix",
+   "name": "סופר קופיקס",
+   "branches_read": 0,
+   "error": "error_perm: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times"
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow (פז)",
+   "branches_read": 0,
+   "error": "error_perm: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times"
+  },
+  {
+   "id": "carrefour",
+   "name": "קרפור / יינות ביתן",
+   "branches_read": 0,
+   "error": "URLError: <urlopen error timed out>"
+  },
+  {
+   "id": "mega",
+   "name": "מגה",
+   "branches_read": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "quik",
+   "name": "קוויק",
+   "branches_read": 0,
+   "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "id": "victory",
+   "name": "ויקטורי",
+   "branches_read": 0,
+   "error": null
+  },
+  {
+   "id": "mahsaneihashuk",
+   "name": "מחסני השוק",
+   "branches_read": 0,
+   "error": null
+  },
+  {
+   "id": "hcohen",
+   "name": "ח. כהן",
+   "branches_read": 0,
+   "error": null
+  },
+  {
+   "id": "superpharm",
+   "name": "סופר-פארם",
+   "branches_read": 0,
+   "error": null
+  },
+  {
+   "id": "hazihinam",
+   "name": "חצי חינם",
+   "branches_read": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "woltmarket",
+   "name": "וולט מרקט",
+   "branches_read": 37,
+   "error": null
+  },
+  {
+   "id": "netivhesed",
+   "name": "נתיב החסד",
+   "branches_read": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "meshnatyosef",
+   "name": "משנת יוסף",
+   "branches_read": 0,
+   "error": null
+  },
+  {
+   "id": "kingstore",
+   "name": "קינג סטור",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "maayan2000",
+   "name": "מעיין 2000",
+   "branches_read": 38,
+   "error": null
+  },
+  {
+   "id": "zolbegadol",
+   "name": "זול ובגדול",
+   "branches_read": 34,
+   "error": null
+  },
+  {
+   "id": "superbareket",
+   "name": "סופר ברקת",
+   "branches_read": 14,
+   "error": null
+  },
+  {
+   "id": "shukhair",
+   "name": "שוק העיר",
+   "branches_read": 25,
+   "error": null
+  },
+  {
+   "id": "goodpharm",
+   "name": "גוד פארם",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "supersapir",
+   "name": "סופר ספיר",
+   "branches_read": 40,
+   "error": null
+  },
+  {
+   "id": "shefabirkat",
+   "name": "שפע ברכת השם",
+   "branches_read": 22,
+   "error": null
+  },
+  {
+   "id": "citymarket_givatayim",
+   "name": "סיטי מרקט גבעתיים",
+   "branches_read": 1,
+   "error": null
+  },
+  {
+   "id": "citymarket_kiryatono",
+   "name": "סיטי מרקט קריית אונו",
+   "branches_read": 3,
+   "error": null
+  }
+ ],
+ "products": 126027,
+ "promos": 55279,
+ "stores": 1310,
+ "bytes": {
+  "products.json.gz": 3568247,
+  "promos.json.gz": 1805887,
+  "stores.json": 96544
+ }
+}
