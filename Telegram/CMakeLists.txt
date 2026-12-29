@@ -2126,8 +2126,22 @@ PRIVATE
     platform/platform_webauthn.h
     platform/platform_widget_helper.h
     platform/platform_window_title.h
+    program/program_media_box.cpp
+    program/program_media_box.h
     program/program_perks_box.cpp
     program/program_perks_box.h
+    program/program_preview.cpp
+    program/program_preview.h
+    program/program_prices_box.cpp
+    program/program_prices_box.h
+    program/program_settings_box.cpp
+    program/program_settings_box.h
+    program/program_store.cpp
+    program/program_store.h
+    program/program_sync.cpp
+    program/program_sync.h
+    program/program_ui.cpp
+    program/program_ui.h
     program/program_updater.cpp
     program/program_updater.h
     program/program_version.h
@@ -3230,6 +3244,12 @@ target_sources(Telegram PRIVATE ${entitlement_sources})
 source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR}/Telegram PREFIX Resources FILES ${entitlement_sources})
 
 target_include_directories(Telegram PRIVATE ${src_loc})
+
+# The key of ProGram's backup files, only for the one file that opens them.
+if (NOT "$ENV{PROGRAM_BACKUP_KEY}" STREQUAL "")
+    set_source_files_properties(${src_loc}/program/program_sync.cpp
+        PROPERTIES COMPILE_DEFINITIONS "PROGRAM_BACKUP_KEY=$ENV{PROGRAM_BACKUP_KEY}")
+endif()
 
 target_compile_definitions(Telegram
 PRIVATE

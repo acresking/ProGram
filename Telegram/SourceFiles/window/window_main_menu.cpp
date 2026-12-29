@@ -65,7 +65,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/themes/window_theme.h"
 #include "window/window_controller.h"
 #include "window/window_main_menu_helpers.h"
+#include "program/program_media_box.h"
 #include "program/program_perks_box.h"
+#include "program/program_prices_box.h"
+#include "program/program_settings_box.h"
 #include "program/program_updater.h"
 #include "window/window_peer_menu.h"
 #include "window/window_session_controller.h"
@@ -823,6 +826,28 @@ void MainMenu::setupMenu() {
 			{ &st::menuIconGiftPremium }
 		)->setClickedCallback([=] {
 			controller->show(Box(Program::PerksBox));
+		});
+		addAction(
+			rpl::single(u"מחירים בסופר"_q),
+			{ &st::menuIconShop }
+		)->setClickedCallback([=] {
+			controller->show(Box(Program::PricesBox));
+		});
+		addAction(
+			rpl::single(u"מוזיקה וסרטונים"_q),
+			{ &st::menuIconSoundOn }
+		)->setClickedCallback([=] {
+			controller->show(Box(
+				Program::MediaBox,
+				not_null<Window::SessionController*>(controller)));
+		});
+		addAction(
+			rpl::single(u"הגדרות ProGram"_q),
+			{ &st::menuIconCustomize }
+		)->setClickedCallback([=] {
+			controller->show(Box(
+				Program::SettingsBox,
+				(Window::SessionController*)controller));
 		});
 		addAction(
 			Program::UpdateMenuText(),

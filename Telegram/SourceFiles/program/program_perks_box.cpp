@@ -1,46 +1,46 @@
 #include "program/program_perks_box.h"
 
-#include "base/weak_qptr.h"
-#include "base/flat_set.h"
-#include "lang/lang_keys.h"
-#include "settings.h"
+#include "core/click_handler_types.h"
+#include "program/program_store.h"
+#include "program/program_ui.h"
 #include "ui/layers/generic_box.h"
 #include "ui/text/text_utilities.h"
-#include "ui/ui_utility.h"
-#include "ui/vertical_list.h"
-#include "ui/widgets/buttons.h"
-#include "ui/widgets/checkbox.h"
-#include "ui/widgets/fields/input_field.h"
-#include "ui/widgets/labels.h"
-#include "ui/wrap/vertical_layout.h"
 
-#include "styles/style_boxes.h"
-#include "styles/style_layers.h"
-#include "styles/style_settings.h"
-#include "styles/style_widgets.h"
+#include "styles/style_menu_icons.h"
 
-#include <QtCore/QFile>
+#include <QtCore/QDate>
 #include <QtCore/QJsonArray>
 #include <QtCore/QJsonDocument>
-#include <QtCore/QJsonObject>
-#include <QtNetwork/QNetworkAccessManager>
-#include <QtNetwork/QNetworkReply>
-#include <QtNetwork/QNetworkRequest>
+#include <QtGui/QClipboard>
+#include <QtGui/QGuiApplication>
 
 namespace Program {
 namespace {
 
-constexpr auto kBase = "https://raw.githubusercontent.com/"
-	"acresking/ProGram/perks-data/"_cs;
-constexpr auto kMaxSize = 8 * 1024 * 1024;
-constexpr auto kShowLimit = 60;
+constexpr auto kShowLimit = 80;
 
-struct Named {
+enum Tab {
+	kForMe,
+	kAll,
+	kSaved,
+	kClubs,
+};
+
+struct Club {
+	QString id;
+	QString name;
+	QString search;
+	QStringList parents;
+};
+
+struct Category {
 	QString id;
 	QString name;
 };
 
 struct Benefit {
+	QJsonObject source;
+	QString id;
 	QString title;
 	QString description;
 	QString discount;
@@ -53,390 +53,357 @@ struct Benefit {
 };
 
 struct State {
-	std::vector<Named> clubs;
-	std::vector<Named> categories;
+	std::vector<Club> clubs;
+	std::vector<Category> categories;
 	std::vector<Benefit> benefits;
-	base::flat_set<QString> mine;
-	QString category; // Empty: the list of categories.
-	QString query;
-	bool all = false; // All the benefits, not a single category.
-	bool choosing = false; // Choosing my clubs.
-	bool onlyMine = false;
-	bool failed = false;
-	bool scheduled = false;
+	std::optional<Benefit> opened;
+	QString category;
 	QString date;
+	int loaded = 0;
 };
 
-[[nodiscard]] QString MinePath() {
-	return cWorkingDir() + u"tdata/program_perks_clubs"_q;
+[[nodiscard]] QString DateText(const QString &iso) {
+	const auto date = QDate::fromString(iso.left(10), Qt::ISODate);
+	return date.isValid() ? date.toString(u"dd.MM.yyyy"_q) : iso;
 }
 
-[[nodiscard]] QString CachePath(const QString &name) {
-	return cWorkingDir() + u"tdata/program_perks_"_q + name;
-}
-
-[[nodiscard]] QByteArray ReadFile(const QString &path) {
-	auto file = QFile(path);
-	return (file.open(QIODevice::ReadOnly) && file.size() <= kMaxSize)
-		? file.readAll()
-		: QByteArray();
-}
-
-void WriteFile(const QString &path, const QByteArray &data) {
-	auto file = QFile(path);
-	if (file.open(QIODevice::WriteOnly)) {
-		file.write(data);
-	}
-}
-
-[[nodiscard]] QStringList Strings(const QJsonValue &value) {
-	auto result = QStringList();
-	for (const auto &entry : value.toArray()) {
-		result.push_back(entry.toString());
-	}
+[[nodiscard]] Benefit ParseBenefit(const QJsonObject &object) {
+	const auto text = [&](const QString &key) {
+		return object.value(key).toString().simplified();
+	};
+	auto result = Benefit{
+		.source = object,
+		.id = text(u"id"_q),
+		.title = text(u"title"_q),
+		.description = object.value(u"description"_q).toString().trimmed(),
+		.discount = text(u"discount"_q),
+		.coupon = text(u"coupon"_q),
+		.url = text(u"url"_q),
+		.expires = text(u"expires"_q).left(10),
+		.clubs = StringsOf(object.value(u"clubs"_q)),
+		.categories = StringsOf(object.value(u"categories"_q)),
+	};
+	const auto all = result.title
+		+ ' '
+		+ result.description
+		+ ' '
+		+ text(u"merchant"_q);
+	result.search = all.toLower();
 	return result;
 }
 
-[[nodiscard]] std::vector<Named> ParseNamed(const QJsonValue &value) {
-	auto result = std::vector<Named>();
-	for (const auto &entry : value.toArray()) {
+void ParseCatalog(State &state, const QByteArray &data) {
+	const auto root = QJsonDocument::fromJson(data).object();
+	const auto clubs = root.value(u"clubs"_q).toArray();
+	const auto categories = root.value(u"categories"_q).toArray();
+	if (clubs.isEmpty() || categories.isEmpty()) {
+		return;
+	}
+	state.clubs.clear();
+	state.categories.clear();
+	for (const auto &entry : clubs) {
 		const auto object = entry.toObject();
-		result.push_back({
+		const auto name = object.value(u"name"_q).toString();
+		const auto words = StringsOf(object.value(u"words"_q)).join(' ');
+		const auto all = name + ' ' + words;
+		state.clubs.push_back({
+			.id = object.value(u"id"_q).toString(),
+			.name = name,
+			.search = all.toLower(),
+			.parents = StringsOf(object.value(u"parents"_q)),
+		});
+	}
+	for (const auto &entry : categories) {
+		const auto object = entry.toObject();
+		state.categories.push_back({
 			.id = object.value(u"id"_q).toString(),
 			.name = object.value(u"name"_q).toString(),
 		});
 	}
+}
+
+void ParseBenefits(State &state, const QByteArray &data) {
+	const auto root = QJsonDocument::fromJson(data).object();
+	const auto list = root.value(u"benefits"_q).toArray();
+	if (list.isEmpty()) {
+		return;
+	}
+	const auto today = QDate::currentDate().toString(Qt::ISODate);
+	state.benefits.clear();
+	for (const auto &entry : list) {
+		auto benefit = ParseBenefit(entry.toObject());
+		const auto over = !benefit.expires.isEmpty()
+			&& (benefit.expires < today);
+		if (!benefit.title.isEmpty() && !over) {
+			state.benefits.push_back(std::move(benefit));
+		}
+	}
+	state.date = root.value(u"generated"_q).toString();
+}
+
+// A co-brand card also gives what its issuer gives.
+[[nodiscard]] base::flat_set<QString> MyClubs(const State &state) {
+	auto result = base::flat_set<QString>();
+	const auto mine = StringsOf(Setting(u"clubs"_q));
+	for (const auto &id : mine) {
+		result.emplace(id);
+		const auto i = ranges::find(state.clubs, id, &Club::id);
+		if (i != end(state.clubs)) {
+			for (const auto &parent : i->parents) {
+				result.emplace(parent);
+			}
+		}
+	}
 	return result;
 }
 
-[[nodiscard]] QString NameOf(
-		const std::vector<Named> &list,
-		const QString &id) {
-	const auto i = ranges::find(list, id, &Named::id);
-	return (i != end(list)) ? i->name : QString();
+[[nodiscard]] bool HasWords(const QString &text, const QString &query) {
+	const auto words = query.split(' ', Qt::SkipEmptyParts);
+	return ranges::all_of(words, [&](const QString &word) {
+		return text.contains(word);
+	});
 }
 
-bool ParseCatalog(State &state, const QByteArray &data) {
-	const auto root = QJsonDocument::fromJson(data).object();
-	auto clubs = ParseNamed(root.value(u"clubs"_q));
-	auto categories = ParseNamed(root.value(u"categories"_q));
-	if (clubs.empty() || categories.empty()) {
-		return false;
-	}
-	state.clubs = std::move(clubs);
-	state.categories = std::move(categories);
-	return true;
-}
-
-bool ParseBenefits(State &state, const QByteArray &data) {
-	const auto root = QJsonDocument::fromJson(data).object();
-	auto list = std::vector<Benefit>();
-	for (const auto &entry : root.value(u"benefits"_q).toArray()) {
-		const auto object = entry.toObject();
-		const auto text = [&](const QString &key) {
-			return object.value(key).toString().simplified();
-		};
-		auto benefit = Benefit{
-			.title = text(u"title"_q),
-			.description = text(u"description"_q),
-			.discount = text(u"discount"_q),
-			.coupon = text(u"coupon"_q),
-			.url = text(u"url"_q),
-			.expires = text(u"expires"_q).left(10),
-			.clubs = Strings(object.value(u"clubs"_q)),
-			.categories = Strings(object.value(u"categories"_q)),
-		};
-		if (benefit.title.isEmpty()) {
-			continue;
-		}
-		benefit.search = (benefit.title
-			+ ' '
-			+ benefit.description
-			+ ' '
-			+ text(u"merchant"_q)).toLower();
-		list.push_back(std::move(benefit));
-	}
-	if (list.empty()) {
-		return false;
-	}
-	state.benefits = std::move(list);
-	state.date = root.value(u"generated"_q).toString().left(10);
-	return true;
-}
-
-[[nodiscard]] bool Fits(const State &state, const Benefit &benefit) {
-	if (!state.category.isEmpty()
-		&& !benefit.categories.contains(state.category)) {
-		return false;
-	} else if (state.onlyMine
-		&& !ranges::any_of(benefit.clubs, [&](const QString &id) {
-			return state.mine.contains(id);
-		})) {
-		return false;
-	}
-	for (const auto &word : state.query.split(' ', Qt::SkipEmptyParts)) {
-		if (!benefit.search.contains(word)) {
-			return false;
-		}
-	}
-	return true;
-}
-
-[[nodiscard]] TextWithEntities BenefitText(
-		const State &state,
-		const Benefit &benefit) {
-	const auto web = benefit.url.startsWith(u"https://"_q)
-		|| benefit.url.startsWith(u"http://"_q);
-	auto result = web
-		? tr::link(benefit.title, benefit.url)
-		: tr::bold(benefit.title);
-	auto details = QStringList();
+[[nodiscard]] QString ClubNames(const State &state, const Benefit &benefit) {
+	auto result = QStringList();
 	for (const auto &id : benefit.clubs) {
-		if (const auto name = NameOf(state.clubs, id); !name.isEmpty()) {
-			details.push_back(name);
+		const auto i = ranges::find(state.clubs, id, &Club::id);
+		if (i != end(state.clubs)) {
+			result.push_back(i->name);
 		}
 	}
-	if (!benefit.discount.isEmpty()) {
-		details.push_back(benefit.discount);
-	}
-	if (!benefit.expires.isEmpty()) {
-		details.push_back(u"בתוקף עד %1"_q.arg(benefit.expires));
-	}
-	if (!details.isEmpty()) {
-		result.append('\n').append(details.join(u" · "_q));
-	}
-	if (!benefit.coupon.isEmpty()) {
-		result.append('\n').append(u"קוד קופון: "_q).append(
-			tr::bold(benefit.coupon));
-	}
+	return result.join(u", "_q);
+}
+
+void ShowOpened(not_null<Screen*> screen, not_null<State*> state) {
+	const auto benefit = *state->opened;
+	screen->back(u"חזרה"_q, [=] {
+		state->opened = std::nullopt;
+		screen->openTop();
+	});
+	auto text = tr::bold(benefit.title);
+	const auto line = [&](const QString &name, const QString &value) {
+		if (!value.isEmpty()) {
+			text.append('\n').append(name).append(tr::bold(value));
+		}
+	};
+	line(u"הנחה: "_q, benefit.discount);
+	line(u"מועדונים: "_q, ClubNames(*state, benefit));
+	line(
+		u"בתוקף עד: "_q,
+		benefit.expires.isEmpty() ? QString() : DateText(benefit.expires));
+	line(u"קוד קופון: "_q, benefit.coupon);
 	if (!benefit.description.isEmpty()
 		&& benefit.description != benefit.title) {
-		const auto &full = benefit.description;
-		result.append('\n').append((full.size() > 220)
-			? (full.left(220) + u"…"_q)
-			: full);
+		text.append(u"\n\n"_q).append(benefit.description);
 	}
-	return result;
+	screen->text(text);
+	if (!benefit.coupon.isEmpty()) {
+		screen->button(u"העתקת הקוד"_q, &st::menuIconCopy, [=] {
+			QGuiApplication::clipboard()->setText(benefit.coupon);
+			screen->box()->showToast(u"הקוד הועתק"_q);
+		});
+	}
+	if (benefit.url.startsWith(u"https://"_q)
+		|| benefit.url.startsWith(u"http://"_q)) {
+		screen->button(u"פתיחה באתר"_q, &st::menuIconLink, [=] {
+			UrlClickHandler::Open(benefit.url);
+		});
+	}
+	const auto saved = Setting(u"fav"_q).toObject().contains(benefit.id);
+	screen->button(
+		saved ? u"הסרה מהשמורים"_q : u"שמירה"_q,
+		saved ? &st::menuIconUnfave : &st::menuIconFave,
+		[=] {
+			auto now = Setting(u"fav"_q).toObject();
+			if (saved) {
+				now.remove(benefit.id);
+			} else {
+				now.insert(benefit.id, benefit.source);
+			}
+			SetSetting(u"fav"_q, now);
+			screen->refresh();
+		});
+}
+
+void ShowList(
+		not_null<Screen*> screen,
+		not_null<State*> state,
+		const std::vector<const Benefit*> &list) {
+	auto shown = 0;
+	for (const auto benefit : list) {
+		if (++shown > kShowLimit) {
+			break;
+		}
+		auto about = QStringList();
+		if (const auto clubs = ClubNames(*state, *benefit)
+			; !clubs.isEmpty()) {
+			about.push_back(clubs);
+		}
+		if (!benefit->coupon.isEmpty()) {
+			about.push_back(u"קוד קופון"_q);
+		}
+		if (!benefit->expires.isEmpty()) {
+			about.push_back(u"עד "_q + DateText(benefit->expires));
+		}
+		const auto copy = *benefit;
+		screen->row({
+			.title = benefit->title,
+			.about = about.join(u" · "_q),
+			.value = (benefit->discount.size() <= 8)
+				? benefit->discount
+				: QString(),
+			.accent = true,
+		}, [=] {
+			state->opened = copy;
+			screen->openTop();
+		});
+	}
+	if (list.empty()) {
+		screen->note(u"לא נמצאו הטבות מתאימות."_q);
+	} else if (int(list.size()) > kShowLimit) {
+		screen->note(u"מוצגות %1 מתוך %2. אפשר לצמצם בחיפוש."_q.arg(
+			kShowLimit).arg(int(list.size())));
+	}
+}
+
+void ShowClubs(not_null<Screen*> screen, not_null<State*> state) {
+	const auto mine = StringsOf(Setting(u"clubs"_q));
+	screen->note(u"לחיצה מוסיפה מועדון או כרטיס, ולחיצה נוספת מסירה."_q);
+	const auto show = [&](bool chosen) {
+		for (const auto &club : state->clubs) {
+			if (mine.contains(club.id) != chosen
+				|| !HasWords(club.search, screen->query())) {
+				continue;
+			}
+			const auto id = club.id;
+			screen->row({
+				.title = club.name,
+				.value = chosen ? u"✓ שלי"_q : QString(),
+				.accent = true,
+			}, [=] {
+				auto now = StringsOf(Setting(u"clubs"_q));
+				if (!now.removeAll(id)) {
+					now.push_back(id);
+				}
+				SetSetting(u"clubs"_q, QJsonArray::fromStringList(now));
+				screen->refresh();
+			});
+		}
+	};
+	show(true);
+	show(false);
+}
+
+void Build(not_null<Screen*> screen, not_null<State*> state) {
+	if (state->opened) {
+		ShowOpened(screen, state);
+		return;
+	} else if (state->clubs.empty() || state->benefits.empty()) {
+		screen->note((state->loaded < 2)
+			? u"טוען הטבות…"_q
+			: u"לא ניתן לטעון את ההטבות. כדאי לבדוק את החיבור לרשת."_q);
+		return;
+	} else if (screen->tab() == kClubs) {
+		ShowClubs(screen, state);
+		return;
+	}
+	auto saved = std::vector<Benefit>();
+	auto list = std::vector<const Benefit*>();
+	if (screen->tab() == kSaved) {
+		const auto all = Setting(u"fav"_q).toObject();
+		for (const auto &value : all) {
+			saved.push_back(ParseBenefit(value.toObject()));
+		}
+		for (const auto &benefit : saved) {
+			if (HasWords(benefit.search, screen->query())) {
+				list.push_back(&benefit);
+			}
+		}
+		if (saved.empty()) {
+			screen->note(u"הטבות ששומרים מופיעות כאן."_q);
+		} else {
+			ShowList(screen, state, list);
+		}
+		return;
+	}
+	const auto mine = MyClubs(*state);
+	if (screen->tab() == kForMe && mine.empty()) {
+		screen->note(u"כאן מופיעות ההטבות של המועדונים והכרטיסים שלך. "
+			"אפשר לבחור אותם בלשונית \"מועדונים\"."_q);
+		return;
+	}
+	for (const auto &benefit : state->benefits) {
+		const auto fits = (screen->tab() == kAll)
+			|| ranges::any_of(benefit.clubs, [&](const QString &id) {
+				return mine.contains(id);
+			});
+		if (fits && HasWords(benefit.search, screen->query())) {
+			list.push_back(&benefit);
+		}
+	}
+	if (!state->category.isEmpty()) {
+		screen->back(u"חזרה לקטגוריות"_q, [=] {
+			state->category = QString();
+			screen->openTop();
+		});
+		list.erase(ranges::remove_if(list, [&](const Benefit *benefit) {
+			return !benefit->categories.contains(state->category);
+		}), end(list));
+		ShowList(screen, state, list);
+		return;
+	} else if (!screen->query().isEmpty()) {
+		ShowList(screen, state, list);
+		return;
+	}
+	for (const auto &category : state->categories) {
+		const auto count = int(ranges::count_if(
+			list,
+			[&](const Benefit *benefit) {
+				return benefit->categories.contains(category.id);
+			}));
+		if (count > 0) {
+			const auto id = category.id;
+			screen->row({
+				.title = category.name,
+				.value = QString::number(count),
+			}, [=] {
+				state->category = id;
+				screen->openTop();
+			});
+		}
+	}
+	screen->note(u"עודכן ב־%1"_q.arg(DateText(state->date)));
 }
 
 } // namespace
 
 void PerksBox(not_null<Ui::GenericBox*> box) {
 	const auto state = box->lifetime().make_state<State>();
-	const auto saved = QString::fromUtf8(ReadFile(MinePath()));
-	for (const auto &id : saved.split('\n', Qt::SkipEmptyParts)) {
-		state->mine.emplace(id);
-	}
-	state->onlyMine = !state->mine.empty();
-
-	box->setTitle(rpl::single(u"הטבות"_q));
-	box->setWidth(st::boxWideWidth);
-	box->setMinHeight(st::boxWideWidth);
-
-	const auto top = box->setPinnedToTopContent(
-		object_ptr<Ui::VerticalLayout>(box));
-	const auto field = top->add(
-		object_ptr<Ui::InputField>(
-			top,
-			st::defaultInputField,
-			rpl::single(u"חיפוש הטבה, עסק או מועדון"_q)),
-		st::boxRowPadding);
-	box->setFocusCallback([=] { field->setFocusFast(); });
-
-	const auto list = box->verticalLayout();
-	const auto rebuild = box->lifetime().make_state<Fn<void()>>();
-
-	// Buttons ask for a rebuild from their own click, so it can't be now.
-	const auto refresh = [=] {
-		if (std::exchange(state->scheduled, true)) {
-			return;
-		}
-		Ui::PostponeCall(box, [=] {
-			state->scheduled = false;
-			(*rebuild)();
-		});
-	};
-	const auto button = [=](const QString &text, Fn<void()> callback) {
-		list->add(object_ptr<Ui::SettingsButton>(
-			list,
-			rpl::single(text),
-			st::settingsButtonNoIcon
-		))->setClickedCallback([=] {
-			callback();
-			refresh();
-		});
-	};
-	const auto note = [=](const QString &text) {
-		list->add(
-			object_ptr<Ui::FlatLabel>(
-				list,
-				rpl::single(text),
-				st::boxDividerLabel),
-			st::boxRowPadding);
-		Ui::AddSkip(list);
-	};
-
-	const auto showClubs = [=] {
-		button(u"סיום"_q, [=] {
-			state->choosing = false;
-			state->onlyMine = !state->mine.empty();
-			field->clear();
-		});
-		Ui::AddSkip(list);
-		for (const auto &club : state->clubs) {
-			if (!state->query.isEmpty()
-				&& !club.name.toLower().contains(state->query)) {
-				continue;
+	const auto lastTab = box->lifetime().make_state<int>(0);
+	const auto screen = MakeScreen(box, {
+		.title = u"הטבות"_q,
+		.placeholder = u"חיפוש הטבה, עסק או מועדון"_q,
+		.tabs = { u"בשבילי"_q, u"הכול"_q, u"שמורות"_q, u"מועדונים"_q },
+		.build = [=](not_null<Screen*> screen) {
+			if (std::exchange(*lastTab, screen->tab()) != screen->tab()) {
+				state->opened = std::nullopt;
+				state->category = QString();
 			}
-			const auto id = club.id;
-			list->add(
-				object_ptr<Ui::Checkbox>(
-					list,
-					club.name,
-					state->mine.contains(id),
-					st::defaultBoxCheckbox),
-				st::boxRowPadding + QMargins(0, 0, 0, st::boxLittleSkip)
-			)->checkedChanges() | rpl::on_next([=](bool checked) {
-				if (checked) {
-					state->mine.emplace(id);
-				} else {
-					state->mine.remove(id);
-				}
-				auto ids = QStringList();
-				for (const auto &mine : state->mine) {
-					ids.push_back(mine);
-				}
-				WriteFile(MinePath(), ids.join('\n').toUtf8());
-			}, list->lifetime());
-		}
-	};
-	const auto showCategories = [=] {
-		const auto count = [=](const QString &category) {
-			auto copy = State();
-			copy.category = category;
-			copy.mine = state->mine;
-			copy.onlyMine = state->onlyMine;
-			return int(ranges::count_if(
-				state->benefits,
-				[&](const Benefit &benefit) { return Fits(copy, benefit); }));
-		};
-		button(
-			(state->mine.empty()
-				? u"בחירת המועדונים שלי"_q
-				: u"המועדונים שלי · %1"_q.arg(int(state->mine.size()))),
-			[=] { state->choosing = true; });
-		if (!state->mine.empty()) {
-			button(
-				(state->onlyMine
-					? u"מוצג: רק המועדונים שלי"_q
-					: u"מוצג: כל המועדונים"_q),
-				[=] { state->onlyMine = !state->onlyMine; });
-		}
-		Ui::AddSkip(list);
-		Ui::AddDivider(list);
-		Ui::AddSkip(list);
-		button(
-			u"כל ההטבות · %1"_q.arg(count(QString())),
-			[=] { state->all = true; });
-		for (const auto &category : state->categories) {
-			if (const auto amount = count(category.id)) {
-				const auto id = category.id;
-				button(
-					category.name + u" · %1"_q.arg(amount),
-					[=] { state->category = id; });
-			}
-		}
-		Ui::AddSkip(list);
-		note(u"עודכן ב־%1"_q.arg(state->date));
-	};
-	const auto showBenefits = [=] {
-		button(u"חזרה לקטגוריות"_q, [=] {
-			state->category = QString();
-			state->all = false;
-			field->clear();
-		});
-		Ui::AddSkip(list);
-		auto shown = 0;
-		auto total = 0;
-		for (const auto &benefit : state->benefits) {
-			if (!Fits(*state, benefit) || ++total > kShowLimit) {
-				continue;
-			}
-			++shown;
-			const auto label = list->add(
-				object_ptr<Ui::FlatLabel>(
-					list,
-					rpl::single(BenefitText(*state, benefit)),
-					st::boxLabel),
-				st::boxRowPadding);
-			label->setSelectable(true);
-			Ui::AddSkip(list);
-			Ui::AddDivider(list);
-			Ui::AddSkip(list);
-		}
-		if (!total) {
-			note(u"לא נמצאו הטבות מתאימות."_q);
-		} else if (shown < total) {
-			note(u"מוצגות %1 מתוך %2. אפשר לצמצם בחיפוש."_q.arg(
-				shown).arg(total));
-		}
-	};
-	*rebuild = [=] {
-		list->clear();
-		if (state->benefits.empty() || state->clubs.empty()) {
-			note(state->failed
-				? u"לא ניתן לטעון את ההטבות. כדאי לבדוק את החיבור לרשת."_q
-				: u"טוען הטבות…"_q);
-		} else if (state->choosing) {
-			showClubs();
-		} else if (state->all
-			|| !state->category.isEmpty()
-			|| !state->query.isEmpty()) {
-			showBenefits();
-		} else {
-			showCategories();
-		}
-		list->resizeToWidth(st::boxWideWidth);
-	};
-
-	field->changes(
-	) | rpl::on_next([=] {
-		state->query = field->getLastText().toLower().simplified();
-		refresh();
-	}, field->lifetime());
-
-	// What was saved last time is shown at once and then replaced.
-	ParseCatalog(*state, ReadFile(CachePath(u"catalog.json"_q)));
-	ParseBenefits(*state, ReadFile(CachePath(u"benefits.json"_q)));
-
-	const auto network = Ui::CreateChild<QNetworkAccessManager>(box.get());
+			Build(screen, state);
+		},
+	});
 	const auto load = [=](
-			const QString &name,
-			bool (*parse)(State &, const QByteArray &)) {
-		auto request = QNetworkRequest(QUrl(kBase.utf16() + name));
-		request.setTransferTimeout(30000);
-		const auto reply = network->get(request);
-		QObject::connect(reply, &QNetworkReply::finished, box.get(), [=] {
-			const auto data = (reply->error() == QNetworkReply::NoError)
-				? reply->read(kMaxSize)
-				: QByteArray();
-			reply->deleteLater();
-			if (!data.isEmpty() && parse(*state, data)) {
-				WriteFile(CachePath(name), data);
-			} else {
-				state->failed = true;
-			}
-			// Not under the user's hands while clubs are being chosen.
-			if (!state->choosing) {
-				refresh();
-			}
+			const QString &path,
+			void (*parse)(State &, const QByteArray &)) {
+		LoadPublished(box.get(), path, [=](QByteArray data) {
+			++state->loaded;
+			parse(*state, data);
+			screen->refresh();
 		});
 	};
 	load(u"catalog.json"_q, &ParseCatalog);
 	load(u"benefits.json"_q, &ParseBenefits);
-
-	(*rebuild)();
-	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
 }
 
 } // namespace Program

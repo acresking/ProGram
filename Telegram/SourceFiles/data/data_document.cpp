@@ -7,6 +7,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "data/data_document.h"
 
+#include "program/program_store.h"
+
 #include "base/base_file_utilities.h"
 #include "boxes/abstract_box.h" // Ui::hideLayer().
 #include "core/application.h"
@@ -470,8 +472,10 @@ void DocumentData::setattributes(
 					: *ranges::max_element(voiceData->waveform);
 			} else if (const auto songData = song()) {
 				_duration = data.vduration().v * crl::time(1000);
-				songData->title = qs(data.vtitle().value_or_empty());
-				songData->performer = qs(data.vperformer().value_or_empty());
+				songData->title = Program::FilterWords(
+					qs(data.vtitle().value_or_empty()));
+				songData->performer = Program::FilterWords(
+					qs(data.vperformer().value_or_empty()));
 				refreshPossibleCoverThumbnail();
 			}
 		}, [&](const MTPDdocumentAttributeFilename &data) {

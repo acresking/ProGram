@@ -4,6 +4,6 @@
 
 namespace Program {
 
-constexpr auto kVersion = "1.0.324";
+constexpr auto kVersion = "1.0.325";
 
 } // namespace Program

@@ -237,6 +237,7 @@ jobs:
         env:
           API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
           API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
+          PROGRAM_BACKUP_KEY: ${{ secrets.PROGRAM_BACKUP_KEY }}
         run: |
           cd %TBUILD%\%REPO_NAME%\Telegram
 
@@ -260,6 +261,28 @@ jobs:
           mkdir -p artifact
           cp "$OUT/ProGram.exe" artifact/
           ls -l artifact
+
+      - name: Pictures of ProGram's windows.
+        id: pictures
+        continue-on-error: true
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/look/pictures"
+          cp artifact/ProGram.exe "$RUNNER_TEMP/look/"
+          cd "$RUNNER_TEMP/look"
+          PROGRAM_PREVIEW_DIR="$(cygpath -m "$PWD/pictures")" timeout 300 ./ProGram.exe -noupdate || true
+          rm -f ProGram.exe
+          ls -la pictures; grep "ProGram" log.txt || true
+
+      - uses: actions/upload-artifact@v7
+        name: Upload the pictures.
+        if: steps.pictures.outcome == 'success'
+        continue-on-error: true
+        with:
+          name: pictures-windows
+          path: ${{ runner.temp }}/look/pictures/
+          retention-days: 7
 
       - uses: actions/upload-artifact@v7
         name: Upload ProGram for Windows.
@@ -393,11 +416,13 @@ jobs:
         env:
           API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
           API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
+          PROGRAM_BACKUP_KEY: ${{ secrets.PROGRAM_BACKUP_KEY }}
         run: |
           docker run --rm \
           -u $(id -u) \
           -v $PWD:/usr/src/tdesktop \
           -e CONFIG=Release \
+          -e PROGRAM_BACKUP_KEY \
           $IMAGE_TAG \
           /usr/src/tdesktop/Telegram/build/docker/centos_env/build.sh \
           -D CMAKE_CONFIGURATION_TYPES=Release \

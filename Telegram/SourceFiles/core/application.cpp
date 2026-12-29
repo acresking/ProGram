@@ -39,6 +39,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/platform/base_platform_info.h"
 #include "base/platform/base_platform_process.h"
 #include "platform/platform_specific.h"
+#include "program/program_preview.h"
+#include "program/program_sync.h"
 #include "program/program_updater.h"
 #include "platform/platform_integration.h"
 #include "history/history.h"
@@ -222,6 +224,8 @@ Application::Application()
 	}, _lifetime);
 
 	Program::StartUpdater(_domain.get(), _lifetime);
+	Program::StartSync(_domain.get(), _lifetime);
+	Program::StartPreview(_lifetime);
 
 	MTP::WebProxy::Transport::StateChanges(
 	) | rpl::on_next([=](
