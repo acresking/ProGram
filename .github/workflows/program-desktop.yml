@@ -6,19 +6,36 @@
 # Run it from the Actions tab ("Run workflow"). Results are under the run's "Artifacts".
 # A first Windows run builds all libraries from source. If it stops at the 6-hour limit,
 # press "Re-run failed jobs": the libraries already built are kept in the cache.
+# The compiled files are kept too (encrypted, as the artifact "program-state-..."), so the next
+# run compiles only what changed. "Compile everything again" ignores them.
 
 name: ProGram Desktop
 
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: 'What to build'
+        type: choice
+        options: [both, windows, linux]
+        default: both
+      clean:
+        description: 'Compile everything again'
+        type: boolean
+        default: false
   push:
     tags:
       - 'desktop-v*'
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
 
   windows:
     name: Windows x64
+    if: inputs.platform != 'linux'
     runs-on: windows-latest
     timeout-minutes: 360
 
@@ -142,21 +159,42 @@ jobs:
           key: program-win64-libs-${{ env.CACHE_KEY }}-${{ github.run_id }}
           restore-keys: program-win64-libs-
 
+      # prepare.py keeps one key file per library; equal keys mean nothing was built.
+      - name: Note the restored libraries.
+        shell: bash
+        run: |
+          keys() { (cd "$1/cache_keys" 2> /dev/null && find . -type f | sort | xargs -r sha256sum) | sha256sum | cut -c1-64; }
+          echo "THIRD_BEFORE=$(keys "$TBUILD/ThirdParty")" >> $GITHUB_ENV
+          echo "LIBS_BEFORE=$(keys "$LibrariesPath")" >> $GITHUB_ENV
+
       - name: Libraries.
         id: libraries
         run: |
           %TBUILD%\%REPO_NAME%\Telegram\build\prepare\win.bat silent
 
+      - name: Look for newly built libraries.
+        id: changed
+        if: always()
+        shell: bash
+        run: |
+          keys() { (cd "$1/cache_keys" 2> /dev/null && find . -type f | sort | xargs -r sha256sum) | sha256sum | cut -c1-64; }
+          third=true; libs=true
+          [ "$(keys "$TBUILD/ThirdParty")" = "$THIRD_BEFORE" ] && third=false
+          [ "$(keys "$LibrariesPath")" = "$LIBS_BEFORE" ] && libs=false
+          echo "third=$third libs=$libs"
+          echo "third=$third" >> $GITHUB_OUTPUT
+          echo "libs=$libs" >> $GITHUB_OUTPUT
+
       # Saved even when the libraries step fails or times out, so a re-run continues from here.
       - name: Save ThirdParty cache.
-        if: always()
+        if: always() && steps.changed.outputs.third == 'true'
         uses: actions/cache/save@v6
         with:
           path: ${{ env.TBUILD }}\ThirdParty
           key: program-win-third-party-${{ env.CACHE_KEY }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save Libraries cache.
-        if: always()
+        if: always() && steps.changed.outputs.libs == 'true'
         uses: actions/cache/save@v6
         with:
           path: ${{ env.LibrariesPath }}
@@ -171,7 +209,31 @@ jobs:
           maximum-size: 32GB
           disk-root: "D:"
 
+      # Compiled files fit only the same folder, compiler and libraries, so these name the state.
+      - name: Continue the last build.
+        id: state
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_KEY: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
+          CLEAN: ${{ inputs.clean }}
+        run: |
+          SRC="$TBUILD/$REPO_NAME"
+          id=$( { (cd "$SRC" && pwd -P); echo "$VCToolsVersion $SDK $CACHE_KEY"; cmake --version | head -1; } | tee /dev/stderr | sha256sum | cut -c1-12)
+          echo "name=program-state-windows-$id" >> $GITHUB_OUTPUT
+          [ "$CLEAN" = true ] && exit 0
+          cp "$SRC"/.github/program-*.{sh,py} "$RUNNER_TEMP/"
+          bash "$RUNNER_TEMP/program-fetch-state.sh" "program-state-windows-$id" "$RUNNER_TEMP/state"
+          if [ -f "$RUNNER_TEMP/state/state.bin" ]; then
+            bash "$RUNNER_TEMP/program-state.sh" restore "$SRC" "$RUNNER_TEMP/state/state.bin"
+          fi
+          rm -rf "$RUNNER_TEMP/state"
+
       - name: ProGram build.
+        id: build
+        # Leaves time inside the 6-hour limit to keep what was compiled.
+        timeout-minutes: 280
         env:
           API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
           API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
@@ -186,7 +248,9 @@ jobs:
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
 
           rem Unbounded parallel compiles ran the 16 GB runner out of memory (C1076 / C3859).
-          cmake --build ..\out --config Release --parallel 2 -- /p:CL_MPCount=2
+          rem One project at a time with four compilers: the total stays four, as it was with 2 x 2,
+          rem but the main project, which is most of the work and builds alone, gets all four.
+          cmake --build ..\out --config Release --parallel 1 -- /p:CL_MPCount=4
 
       - name: Collect the program.
         shell: bash
@@ -204,8 +268,34 @@ jobs:
           path: artifact/
           retention-days: 30
 
+      # After the upload, so that a problem here never costs the program itself.
+      - name: Keep the compiled files.
+        id: keep
+        if: always() && steps.state.outputs.name != '' && (steps.build.outcome == 'success' || steps.build.outcome == 'failure')
+        continue-on-error: true
+        shell: bash
+        env:
+          STATE_KEY: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
+        run: |
+          df -h
+          du -sh "$TBUILD/$REPO_NAME/out"
+          mkdir -p "$RUNNER_TEMP/keep"
+          bash "$TBUILD/$REPO_NAME/.github/program-state.sh" save "$TBUILD/$REPO_NAME" "$RUNNER_TEMP/keep/state.bin"
+
+      - uses: actions/upload-artifact@v7
+        name: Upload the compiled files.
+        if: always() && steps.keep.outcome == 'success'
+        continue-on-error: true
+        with:
+          name: ${{ steps.state.outputs.name }}
+          path: ${{ runner.temp }}/keep/state.bin
+          compression-level: 0
+          overwrite: true
+          retention-days: 30
+
   linux:
     name: Linux x64
+    if: inputs.platform != 'windows'
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
@@ -278,7 +368,28 @@ jobs:
           rm -rf ${{ runner.temp }}/.buildx-cache
           mv ${{ runner.temp }}/.buildx-cache{-new,}
 
+      - name: Continue the last build.
+        id: state
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_KEY: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
+          CLEAN: ${{ inputs.clean }}
+          LIBS: ${{ hashFiles('Telegram/build/docker/centos_env/**') }}
+        run: |
+          id=$(echo "$PWD $LIBS" | sha256sum | cut -c1-12)
+          echo "name=program-state-linux-$id" >> $GITHUB_OUTPUT
+          [ "$CLEAN" = true ] && exit 0
+          bash .github/program-fetch-state.sh "program-state-linux-$id" "$RUNNER_TEMP/state"
+          if [ -f "$RUNNER_TEMP/state/state.bin" ]; then
+            bash .github/program-state.sh restore "$PWD" "$RUNNER_TEMP/state/state.bin"
+          fi
+          rm -rf "$RUNNER_TEMP/state"
+
       - name: ProGram build.
+        id: build
+        timeout-minutes: 280
         env:
           API_ID: ${{ secrets.PROGRAM_API_ID || secrets.API_ID }}
           API_HASH: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
@@ -308,4 +419,29 @@ jobs:
         with:
           name: ProGram-Desktop-Linux-x64
           path: ProGram-Desktop-Linux-x64.tar.gz
+          retention-days: 30
+
+      # After the upload, so that a problem here never costs the program itself.
+      - name: Keep the compiled files.
+        id: keep
+        if: always() && steps.state.outputs.name != '' && (steps.build.outcome == 'success' || steps.build.outcome == 'failure')
+        continue-on-error: true
+        shell: bash
+        env:
+          STATE_KEY: ${{ secrets.PROGRAM_API_HASH || secrets.API_HASH }}
+        run: |
+          df -h
+          du -sh "$PWD/out"
+          mkdir -p "$RUNNER_TEMP/keep"
+          bash "$PWD/.github/program-state.sh" save "$PWD" "$RUNNER_TEMP/keep/state.bin"
+
+      - uses: actions/upload-artifact@v7
+        name: Upload the compiled files.
+        if: always() && steps.keep.outcome == 'success'
+        continue-on-error: true
+        with:
+          name: ${{ steps.state.outputs.name }}
+          path: ${{ runner.temp }}/keep/state.bin
+          compression-level: 0
+          overwrite: true
           retention-days: 30
