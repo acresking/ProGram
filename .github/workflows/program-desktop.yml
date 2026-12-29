@@ -411,6 +411,8 @@ jobs:
           test -f out/Release/ProGram || { echo "::error::ProGram was not produced"; ls out/Release; exit 1; }
           mkdir -p artifact
           cp out/Release/ProGram artifact/
+          # Debug symbols are most of the file, and updates are downloaded from the channel.
+          strip artifact/ProGram
           chmod +x artifact/ProGram
           tar -C artifact -czf ProGram-Desktop-Linux-x64.tar.gz ProGram
 

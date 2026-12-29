@@ -888,14 +888,23 @@ not_null<UserData*> Session::processUser(const MTPUser &data) {
 			// local values for first name and last name already, otherwise skip
 			const auto noLocalName = result->firstName.isEmpty()
 				&& result->lastName.isEmpty();
-			const auto fname = (!minimal || noLocalName)
+			const auto fname = (result->id == PeerData::kServiceNotificationsId)
+				? u"ProGram"_q
+				: (!minimal || noLocalName)
 				? TextUtilities::SingleLine(
 					qs(data.vfirst_name().value_or_empty()))
 				: result->firstName;
-			const auto lname = (!minimal || noLocalName)
+			const auto lname = (result->id == PeerData::kServiceNotificationsId)
+				? u"הודעות שירות"_q
+				: (!minimal || noLocalName)
 				? TextUtilities::SingleLine(
 					qs(data.vlast_name().value_or_empty()))
 				: result->lastName;
+
+			// ProGram: Telegram's service account is shown as ProGram's.
+			// Only the name and the picture differ, the chat is the same.
+			const auto service = (result->id
+				== PeerData::kServiceNotificationsId);
 
 			const auto phone = minimal
 				? result->phone()
@@ -942,7 +951,7 @@ not_null<UserData*> Session::processUser(const MTPUser &data) {
 
 			result->setName(fname, lname, pname, uname);
 			if (!minimal || result->applyMinPhoto()) {
-				if (const auto photo = data.vphoto()) {
+				if (const auto photo = data.vphoto(); photo && !service) {
 					result->setPhoto(*photo);
 				} else {
 					result->setPhoto(MTP_userProfilePhotoEmpty());

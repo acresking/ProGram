@@ -3492,6 +3492,12 @@ bool History::shouldBeInChatList() const {
 	} else if (const auto broadcast = peer->asChannel()
 		; broadcast && broadcast->inNews()) {
 		return false;
+	} else if (const auto backup = peer->asChannel(); backup
+		&& backup->isMegagroup()
+		&& backup->amCreator()
+		&& backup->name() == u"program Backup Notes"_q) {
+		// ProGram: the private group that keeps the settings backup.
+		return false;
 	} else if (isPinnedDialog(FilterId())) {
 		return true;
 	} else if (const auto channel = peer->asChannel()) {

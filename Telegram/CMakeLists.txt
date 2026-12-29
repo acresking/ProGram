@@ -2126,6 +2126,11 @@ PRIVATE
     platform/platform_webauthn.h
     platform/platform_widget_helper.h
     platform/platform_window_title.h
+    program/program_perks_box.cpp
+    program/program_perks_box.h
+    program/program_updater.cpp
+    program/program_updater.h
+    program/program_version.h
     profile/profile_block_widget.cpp
     profile/profile_block_widget.h
     profile/profile_cover_drop_area.cpp

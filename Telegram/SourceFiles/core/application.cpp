@@ -39,6 +39,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/platform/base_platform_info.h"
 #include "base/platform/base_platform_process.h"
 #include "platform/platform_specific.h"
+#include "program/program_updater.h"
 #include "platform/platform_integration.h"
 #include "history/history.h"
 #include "apiwrap.h"
@@ -219,6 +220,8 @@ Application::Application()
 			UpdateChecker().setMtproto(session);
 		}
 	}, _lifetime);
+
+	Program::StartUpdater(_domain.get(), _lifetime);
 
 	MTP::WebProxy::Transport::StateChanges(
 	) | rpl::on_next([=](

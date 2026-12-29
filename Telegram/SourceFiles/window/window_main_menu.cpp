@@ -65,6 +65,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/themes/window_theme.h"
 #include "window/window_controller.h"
 #include "window/window_main_menu_helpers.h"
+#include "program/program_perks_box.h"
+#include "program/program_updater.h"
 #include "window/window_peer_menu.h"
 #include "window/window_session_controller.h"
 #include "window/window_session_controller_link_info.h"
@@ -817,7 +819,19 @@ void MainMenu::setupMenu() {
 	});
 	if (!_controller->session().supportMode()) {
 		addAction(
-			rpl::single(u"ProGram updates"_q),
+			rpl::single(u"הטבות"_q),
+			{ &st::menuIconGiftPremium }
+		)->setClickedCallback([=] {
+			controller->show(Box(Program::PerksBox));
+		});
+		addAction(
+			Program::UpdateMenuText(),
+			{ &st::menuIconDownload }
+		)->setClickedCallback([=] {
+			Program::UpdateMenuClicked();
+		});
+		addAction(
+			rpl::single(u"ערוץ העדכונים של ProGram"_q),
 			{ &st::menuIconChannel }
 		)->setClickedCallback([=] {
 			PeerByLinkInfo info;
