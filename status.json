@@ -1,0 +1,252 @@
+{
+ "generated": "2027-01-02T19:30:09Z",
+ "requests": 328,
+ "sources": {
+  "cal-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.cal-online.co.il/sitemap.xml: HTTP Error 400: Bad Request"
+   ],
+   "seconds": 1.6
+  },
+  "diners-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.diners.co.il/sitemap.xml: HTTP Error 400: Bad Request"
+   ],
+   "seconds": 1.5
+  },
+  "isracard-site": {
+   "items": 118,
+   "errors": [],
+   "seconds": 202.7
+  },
+  "amex-site": {
+   "items": 1,
+   "errors": [],
+   "seconds": 30.1
+  },
+  "max-site": {
+   "items": 0,
+   "errors": [],
+   "seconds": 4.0
+  },
+  "mastercard-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.mastercard.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.5
+  },
+  "discount-site": {
+   "items": 5,
+   "errors": [],
+   "seconds": 17.9
+  },
+  "mercantile-site": {
+   "items": 14,
+   "errors": [],
+   "seconds": 29.3
+  },
+  "poalim_wonder-site": {
+   "items": 1,
+   "errors": [
+    "page https://www.bankhapoalim.co.il/press-releases/press-releases-items/בנק-הפועלים-יוצא-בשורת-הקלות-והטבות-ללקוחותיו-בארץ-ובחו-ל: 'ascii' codec can't encode characters in position 41-43: ordinal not in range(128)",
+    "page https://www.bankhapoalim.co.il/articles/עסקים/הטבות-המס-בחיסכון-הפנסיוני-שכדאי-להכיר-לפני-סוף-שנת-2026: 'ascii' codec can't encode characters in position 14-18: ordinal not in range(128)",
+    "page https://www.bankhapoalim.co.il/press-releases/press-releases-items/בנק-הפועלים-משיק-את-הארנק-הדיגיטלי-של-bit-ואת-כרטיס-האשראי-bitcard-ללקוחות-bit-עם-הטבות-ייחודיות: 'ascii' codec can't encode characters in position 41-43: ordinal not in range(128)",
+    "page https://www.bankhapoalim.co.il/press-releases/press-releases-items/הודעה-לעיתונות-בנק-הפועלים-מכריז-על-סדרת-הטבות-משמעותיות-ללקוחותיו-בתחומי-העוש-הפקדונות-והמשכנתאות: 'ascii' codec can't encode characters in position 41-45: ordinal not in range(128)",
+    "page https://www.bankhapoalim.co.il/press-releases/press-releases-items/בנק-הפועלים-מכריז-על-סדרת-הטבות-והקלות-לתושבי-הדרום-ועסקים-הפועלים-באזור-לחיילי-המילואים-ולכלל-לקוחותיו: 'ascii' codec can't encode characters in position 41-43: ordinal not in range(128)",
+    "page https://www.bankhapoalim.co.il/press-releases/press-releases-items/בנק-הפועלים-מכריז-על-סדרת-מענקים-והטבות-ללקוחותיו-בתחומי-העוש-העמלות-וההלוואות-בהתאם-למתווה-בנק-ישראל: 'ascii' codec can't encode characters in position 41-43: ordinal not in range(128)",
+    "page https://www.bankhapoalim.co.il/press-releases/press-releases-items/בנק-הפועלים-מרחיב-את-מתווה-ההטבות-עם-כלביא-של-בנק-ישראל-ומציע-סדרת-הטבות-נוספות-ללקוחותיו: 'ascii' codec can't encode characters in position 41-43: ordinal not in range(128)"
+   ],
+   "seconds": 17.1
+  },
+  "leumi_go-site": {
+   "items": 10,
+   "errors": [],
+   "seconds": 22.6
+  },
+  "mizrahi_club-site": {
+   "items": 45,
+   "errors": [
+    "page https://www.mizrahi-tefahot.co.il/about-mizrahi-tefahot-he/press-releases/enhanced-mortgage-benefits/: HTTP Error 404: Not Found"
+   ],
+   "seconds": 81.1
+  },
+  "beyond-site": {
+   "items": 5,
+   "errors": [],
+   "seconds": 9.4
+  },
+  "one_zero-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.onezerobank.com/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.5
+  },
+  "pepper-site": {
+   "items": 0,
+   "errors": [],
+   "seconds": 3.0
+  },
+  "behazdaa-site": {
+   "items": 0,
+   "errors": [
+    "URLError: <urlopen error [Errno -2] Name or service not known>"
+   ],
+   "seconds": 15.3
+  },
+  "hever_keva-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.hvr.co.il/sitemap.xml: HTTP Error 403: Forbbiden"
+   ],
+   "seconds": 2.0
+  },
+  "ashmoret-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.ashmoret.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.6
+  },
+  "hitechzone-site": {
+   "items": 0,
+   "errors": [
+    "URLError: <urlopen error [Errno -2] Name or service not known>"
+   ],
+   "seconds": 15.0
+  },
+  "shave-site": {
+   "items": 0,
+   "errors": [
+    "URLError: <urlopen error [Errno -2] Name or service not known>"
+   ],
+   "seconds": 15.2
+  },
+  "maccabi_upapp-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.maccabi4u.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.8
+  },
+  "clalit_active-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.clalit.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.5
+  },
+  "meuhedet-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.meuhedet.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.5
+  },
+  "leumit-site": {
+   "items": 0,
+   "errors": [],
+   "seconds": 2.0
+  },
+  "ramilevy-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.rami-levy.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.5
+  },
+  "shufersal-site": {
+   "items": 0,
+   "errors": [
+    "sitemap https://www.shufersal.co.il/sitemap.xml: HTTP Error 403: Forbidden"
+   ],
+   "seconds": 1.6
+  },
+  "coupons-general": {
+   "items": 10,
+   "errors": [],
+   "seconds": 0.2
+  },
+  "coupons-club": {
+   "items": 22,
+   "errors": [],
+   "seconds": 1.6
+  },
+  "coupons-card": {
+   "items": 4,
+   "errors": [],
+   "seconds": 1.4
+  },
+  "coupons-1plus1": {
+   "items": 46,
+   "errors": [],
+   "seconds": 1.6
+  },
+  "coupons-online": {
+   "items": 2,
+   "errors": [],
+   "seconds": 1.3
+  },
+  "shamze": {
+   "items": 0,
+   "errors": [
+    "coupons https://shamze.com/cupons.html: no coupons found in the page (it may load them with JavaScript: add a 'json' source for its API)"
+   ],
+   "seconds": 1.6
+  },
+  "icoupons": {
+   "items": 4,
+   "errors": [],
+   "seconds": 2.4
+  },
+  "coupy": {
+   "items": 20,
+   "errors": [],
+   "seconds": 1.8
+  },
+  "baligam": {
+   "items": 5,
+   "errors": [],
+   "seconds": 1.6
+  },
+  "coupon4u": {
+   "items": 0,
+   "errors": [
+    "coupons https://coupon4u.co.il/: no coupons found in the page (it may load them with JavaScript: add a 'json' source for its API)"
+   ],
+   "seconds": 1.6
+  },
+  "supercoupons": {
+   "items": 2,
+   "errors": [],
+   "seconds": 1.8
+  },
+  "keeponapp": {
+   "items": 15,
+   "errors": [],
+   "seconds": 3.9
+  },
+  "2eat": {
+   "items": 0,
+   "errors": [
+    "coupons https://www.2eat.co.il/%D7%A7%D7%95%D7%A4%D7%95%D7%A0%D7%99%D7%9D.aspx: no coupons found in the page (it may load them with JavaScript: add a 'json' source for its API)"
+   ],
+   "seconds": 2.9
+  },
+  "cpnclub": {
+   "items": 0,
+   "errors": [
+    "coupons https://cpnclub.co.il/: no coupons found in the page (it may load them with JavaScript: add a 'json' source for its API)"
+   ],
+   "seconds": 1.6
+  },
+  "couponcode": {
+   "items": 40,
+   "errors": [],
+   "seconds": 2.5
+  }
+ }
+}
